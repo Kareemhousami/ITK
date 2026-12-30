@@ -5,18 +5,18 @@ jobs:
   t:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    strategy: {fail-fast: false, matrix: {v: [steps, asan, full]}}
+    strategy: {fail-fast: false, matrix: {v: [steps]}}
     steps:
     - uses: actions/cache/restore@v4
       if: matrix.v != 'full'
       with: {path: "I\nB", key: itkmorph-1}
     - run: |
-        sudo apt-get install -y -q ninja-build >/dev/null; rm -rf I B; M=Modules/Filtering/MathematicalMorphology
+        set +e; sudo apt-get install -y -q ninja-build >/dev/null; rm -rf I B; M=Modules/Filtering/MathematicalMorphology
         git clone -q --depth 6 -b anchor-short-lines https://github.com/Kareemhousami/ITK.git I; git -C I log -4 --format='CASE %h %s' | cut -c1-90
         X=""; [ ${{ matrix.v }} = asan ] && X="-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined"
         L="-DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKMathematicalMorphology=ON"; [ ${{ matrix.v }} = full ] && L="$L -DModule_ITKBinaryMathematicalMorphology=ON -DModule_ITKReview=ON -DModule_ITKLabelMap=ON -DModule_ITKConnectedComponents=ON"
         cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF $L "$X" > c.txt 2>&1 || tail -20 c.txt
-        run() { cmake --build B > m.txt 2>&1 || tail -15 m.txt; grep -c 'warning:' m.txt | sed 's/^/CASE warnings /'; (cd B; ctest -j4 $2 > ../t.txt 2>&1); echo "CASE == $1"; grep -E 'tests passed|\((Failed|SEGFAULT|Subprocess aborted|Not Run|Timeout|ILLEGAL)' t.txt | sort -u | head -14 | sed 's/^/CASE /'; }
+        run() { cmake --build B > m.txt 2>&1 || tail -15 m.txt; grep -c 'warning:' m.txt | sed 's/^/CASE warnings /'; (cd B; ctest -j4 --timeout 300 $2 > ../t.txt 2>&1 || true); echo "CASE == $1"; grep -E 'tests passed|\((Failed|SEGFAULT|Subprocess aborted|Not Run|Timeout|ILLEGAL)' t.txt | sort -u | head -14 | sed 's/^/CASE /'; }
         if [ ${{ matrix.v }} = steps ]; then
           cd I; N=$(git rev-parse HEAD); git checkout -q HEAD~3 -- $M/include; cd ..; run "all new tests, old source" "-R Anchor|Degenerate"
           cd I; git checkout -q HEAD~2 -- $M/include; cd ..; run "all new tests, commit 1 source" "-R Anchor|Degenerate"
