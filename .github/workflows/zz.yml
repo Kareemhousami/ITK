@@ -8,9 +8,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
       with: {path: w}
+    - uses: actions/cache@v4
+      with: {path: "I\nB", key: itkio-a2a9ebae}
     - run: |
-        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 1 https://github.com/InsightSoftwareConsortium/ITK.git I; git -C I log -1 --format='CASE main %h'
+        set +e; sudo apt-get install -y -q ninja-build >/dev/null; [ -d I/Modules ] || git clone -q --depth 1 https://github.com/InsightSoftwareConsortium/ITK.git I; git -C I log -1 --format='CASE main %h'
         L=""; for m in Meta NRRD VTK MRC HDF5 TIFF NIFTI GIPL Stimulate JPEG2000 PNG BMP JPEG; do L="$L -DModule_ITKIO$m=ON"; done
-        cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKImageGrid=ON $L > c.txt 2>&1 || tail -20 c.txt; cmake --build B > m.txt 2>&1 || grep -A3 error m.txt | head
+        [ -f B/ITKConfig.cmake ] || cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKImageGrid=ON $L > c.txt 2>&1 || tail -20 c.txt; cmake --build B > m.txt 2>&1 || grep -A3 error m.txt | head
         mkdir p; cp w/sw.cxx p/; printf 'cmake_minimum_required(VERSION 3.22)\nproject(p CXX)\nset(CMAKE_CXX_STANDARD 17)\nfind_package(ITK REQUIRED)\ninclude(${ITK_USE_FILE} OPTIONAL)\nadd_executable(sw sw.cxx)\ntarget_link_libraries(sw ${ITK_LIBRARIES})\n' > p/CMakeLists.txt
         cmake -S p -B PB -G Ninja -DITK_DIR=$PWD/B -DCMAKE_BUILD_TYPE=Release > c2.txt 2>&1 || tail -9 c2.txt; cmake --build PB 2>&1 | grep -A3 'error' | head -30 | sed 's/^/CASE /'; mkdir r; cd r; timeout 1500 ../PB/sw 2>err.txt; echo "CASE exit $?"
