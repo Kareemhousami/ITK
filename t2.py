@@ -1,9 +1,11 @@
 import SimpleITK as s,numpy as np,sys,subprocess
 if len(sys.argv)>1:
-    z,y,x,r=map(int,sys.argv[1:]); a=np.random.default_rng(1).integers(0,250,(z,y,x),dtype=np.uint8); f=lambda i:s.GetArrayFromImage(s.AdaptiveHistogramEqualization(i,[r]*3)); o=f(s.GetImageFromArray(a)); q=f(s.GetImageFromArray(np.ascontiguousarray(a.transpose(1,0,2)))).transpose(1,0,2); print((abs(o.astype(int)-q)>1).sum(),'of',o.size,'differ if y and z are swapped'); sys.exit()
-print('CASE',s.Version().VersionString())
-for sh in ((50,2,50),(20,2,20),(100,2,100),(50,1,50),(50,50,1),(1,50,50),(50,50,2),(50,50,50)):
-    for r in (2,5):
-        try: p=subprocess.run([sys.executable,__file__,*map(str,sh),str(r)],capture_output=True,text=True,timeout=60); e=p.returncode; o=p.stdout.strip()
-        except subprocess.TimeoutExpired: e='timeout after 60 s'; o=''
-        print('CASE x,y,z',sh[::-1],'radius',r,'exit',e,o)
+    k=sys.argv[1]; P=lambda *x:print(*x,end=' ',flush=True); a=s.AffineTransform([1.1,.1,0,0,.9,.2,.05,0,1.],[3.,4,5],[1.,2,3])
+    f=s.GetImageFromArray(np.random.default_rng(1).normal(0,2,(9,10,11,3)),isVector=True); f.SetSpacing((5,5,5)); f.SetOrigin((-20,-20,-20))
+    if k.startswith('mnc'): d=int(k[3]); im=s.GetImageFromArray(np.random.default_rng(1).integers(0,200,(3,5,9,7)[4-d:],dtype=np.uint8)); s.WriteImage(im,'x.mnc'); P('written'); r=s.ReadImage('x.mnc'); P('read',r.GetSize()); P(np.array_equal(s.GetArrayFromImage(r),s.GetArrayFromImage(im)))
+    else:
+        t={'affine':a,'translation':s.TranslationTransform(3,[1.,2,3]),'euler':s.Euler3DTransform((1.,2,3),.1,.2,.3,(4.,5,6)),'field':s.DisplacementFieldTransform(s.Image(f)),'composite':s.CompositeTransform([a,s.Euler3DTransform((1.,2,3),.1,.2,.3,(4.,5,6))]),'mixed':s.CompositeTransform([a,s.DisplacementFieldTransform(s.Image(f))])}[k]; s.WriteTransform(t,'x.xfm'); P('written'); r=s.ReadTransform('x.xfm'); P('read'); p=np.random.default_rng(2).uniform(-15,20,(50,3)); P('max error',max(np.abs(np.array(t.TransformPoint(q.tolist()))-r.TransformPoint(q.tolist())).max() for q in p))
+    sys.exit()
+print('CASE',s.Version().VersionString(),s.Version().ITKVersionString(),sys.platform)
+for k in ('mnc2','mnc3','mnc4','affine','translation','euler','field','composite','mixed'):
+    p=subprocess.run([sys.executable,__file__,k],capture_output=True,text=True,timeout=100); print('CASE',k,'exit',p.returncode,p.stdout,p.stderr.strip().split('\n')[-1][:110])
