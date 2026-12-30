@@ -10,9 +10,9 @@ def img(h,w,ch,kind):
     if kind==2: a=(g.random((h,w,ch))>.6).astype(np.uint16)*65535
     return a
 def run(a,op,env=None,pre=()):
-    h,w,ch=a.shape; f={1:'gray',3:'rgb',4:'rgba'}[ch]; e=dict(os.environ,MAGICK_THREAD_LIMIT='1',**(env or {}))
+    h,w,ch=a.shape; f={1:'gray',3:'rgb',4:'rgba'}[ch]; e={**os.environ,'MAGICK_THREAD_LIMIT':'1',**(env or {})}
     c=[M,*pre,'-size',f'{w}x{h}','-depth','16','-endian','LSB',f'{f}:-','-set','option:seed','7',*op.split(),'-define','quantum:format=floating-point','-depth','32','-endian','LSB']
-    try: p=subprocess.run(c+['-print','' ,'miff:-'][2:],input=a.astype('<u2').tobytes(),capture_output=True,timeout=40,env=e)
+    try: p=subprocess.run(c+['miff:-'],input=a.astype('<u2').tobytes(),capture_output=True,timeout=40,env=e)
     except subprocess.TimeoutExpired: return 'timeout',None
     if p.returncode<0 or p.returncode>=128: return 'crash %d'%p.returncode,p.stderr[-160:]
     if p.returncode or not p.stdout: return 'err',p.stderr[-120:]
@@ -23,6 +23,9 @@ def d(a,b,tol):
     m=np.abs(np.nan_to_num(a,nan=9)-np.nan_to_num(b,nan=9)); n=int((m.max(-1)>tol).sum()); return f'{n}/{m[...,0].size} max {m.max():.3g}' if n else ''
 R=collections.defaultdict(list)
 def job(t):
+    try: return job_(t)
+    except Exception as x: return [(t[0],'script error',t[1],repr(x)[:90])]
+def job_(t):
     op,(h,w,ch,k)=t; out=[]; a=img(h,w,ch,k) if 0 else IM[(h,w,ch,k)]; s,b=run(a,op)
     if s!='ok': return [(op,s,(h,w,ch,k),str(b))] if s!='err' else [(op,'err',(h,w,ch,k),str(b))]
     def chk(nm,s2,c,tol=2e-4):

@@ -7,7 +7,13 @@ jobs:
     timeout-minutes: 45
     steps:
     - uses: actions/checkout@v4
-    - run: |
+    - uses: actions/cache@v4
+      id: c
+      with: {path: P, key: im-5bba912}
+    - if: steps.c.outputs.cache-hit != 'true'
+      run: |
         sudo apt-get install -y -q libfftw3-dev liblqr-1-0-dev >/dev/null; pip install -q --break-system-packages numpy
         git clone -q --depth 1 https://github.com/ImageMagick/ImageMagick.git S; git -C S log -1 --format='CASE IM %h %cd'; cd S; ./configure --disable-docs --without-perl --with-fftw --disable-shared --prefix=$PWD/../P > ../c.txt 2>&1 || tail ../c.txt; make -j4 install > ../m.txt 2>&1 || tail ../m.txt; cd ..; P/bin/magick -version | head -4 | sed 's/^/CASE /'
+    - run: |
+        sudo apt-get install -y -q libfftw3-dev liblqr-1-0-dev >/dev/null; python3 -c 'import numpy' || pip install -q --break-system-packages numpy
         python3 im.py $PWD/P/bin/magick
