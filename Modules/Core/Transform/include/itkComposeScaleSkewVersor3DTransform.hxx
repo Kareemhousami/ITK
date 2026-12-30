@@ -383,6 +383,18 @@ ComposeScaleSkewVersor3DTransform<TParametersValueType>::ComputeJacobianWithResp
     2 * s0 * w * x0 + x1 * (2 * k0 * s0 * w - 4 * s1 * v2) - x2 * (-2 * k1 * s0 * w + 4 * k2 * s1 * v2 - 2 * s2 * v1);
   jacobian[2][2] = 2 * s0 * v0 * x0 + 2 * x1 * (k0 * s0 * v0 + s1 * v1) + x2 * (2 * k1 * s0 * v0 + 2 * k2 * s1 * v1);
 
+  // The expressions above treat w as a constant, but w = sqrt(1 - v0*v0 - v1*v1 - v2*v2).
+  const double y0 = s0 * (x0 + k0 * x1 + k1 * x2);
+  const double y1 = s1 * (x1 + k2 * x2);
+  const double y2 = s2 * x2;
+  const double dw[]{ 2 * (v1 * y2 - v2 * y1), 2 * (v2 * y0 - v0 * y2), 2 * (v0 * y1 - v1 * y0) };
+  for (unsigned int i = 0; i < 3; ++i)
+  {
+    jacobian[i][0] -= dw[i] * v0 / w;
+    jacobian[i][1] -= dw[i] * v1 / w;
+    jacobian[i][2] -= dw[i] * v2 / w;
+  }
+
   jacobian[0][3] = 1.0;
   jacobian[1][4] = 1.0;
   jacobian[2][5] = 1.0;
