@@ -10,5 +10,6 @@ jobs:
     - uses: actions/setup-python@v5
       with: {python-version: '3.12'}
     - run: |
-        pip install -q SimpleITK==2.6.0 numpy
-        python cr.py
+        pip install -q --pre itk numpy
+        python -c "import itk; print('ITK', itk.Version.GetITKVersion()); K=itk.FlatStructuringElement[2]; print('ITK', [x for x in dir(itk.MathematicalMorphologyEnums) if 'ALGO' in x.upper() or 'A' in x][:12])" || true
+        time python pg.py
