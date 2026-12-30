@@ -12,4 +12,4 @@ jobs:
     - run: |
         pip install -q --pre itk numpy
         python -c "import itk; print('ITK', itk.Version.GetITKVersion()); K=itk.FlatStructuringElement[2]; print('ITK', [x for x in dir(itk.MathematicalMorphologyEnums) if 'ALGO' in x.upper() or 'A' in x][:12])" || true
-        time python pg.py
+        python pg2.py 1; python pg2.py 2 | grep -a BAD
