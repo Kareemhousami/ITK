@@ -2,12 +2,24 @@ name: zz
 on: push
 permissions: {contents: read}
 jobs:
-  j:
+  t:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {v: [steps, full, reg]}}
     steps:
     - uses: actions/checkout@v4
-    - uses: actions/setup-python@v5
-      with: {python-version: '3.12'}
+      with: {path: w}
     - run: |
-        pip install -q --pre itk numpy; python jac.py
+        set +e; sudo apt-get install -y -q ninja-build >/dev/null; M=Modules/Core/Transform
+        git clone -q --depth 6 -b transform-parameter-jacobians https://github.com/Kareemhousami/ITK.git I
+        T=ON; L="-DModule_ITKTransform=ON"; [ ${{ matrix.v }} = full ] && L="$L -DModule_ITKRegistrationCommon=ON -DModule_ITKRegistrationMethodsv4=ON -DModule_ITKMetricsv4=ON -DModule_ITKOptimizersv4=ON -DModule_ITKIOTransformBase=ON -DModule_ITKIOTransformHDF5=ON -DModule_ITKIOTransformMatlab=ON -DModule_ITKIOTransformInsightLegacy=ON -DModule_ITKTransformFactory=ON"; [ ${{ matrix.v }} = reg ] && { T=OFF; L="-DModule_ITKRegistrationMethodsv4=ON"; }
+        cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=$T -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF $L > c.txt 2>&1 || tail -20 c.txt
+        run() { cmake --build B > m.txt 2>&1 || grep -A3 'error' m.txt | head -12 | sed 's/^/CASE build: /'; grep -c 'warning:' m.txt | sed 's/^/CASE warnings /'; (cd B; ctest -j4 --timeout 600 $2 > ../t.txt 2>&1); echo "CASE == $1"; grep -E 'tests passed|\((Failed|SEGFAULT|Subprocess aborted|Not Run|Timeout|ILLEGAL)' t.txt | sort -u | head -14 | sed -E 's/^[ \t]*/CASE /'; }
+        case ${{ matrix.v }} in
+        steps) cd I; git checkout -q HEAD~3 -- $M/include; cd ..; run "all new tests, old source" ""
+          for k in 2 1; do cd I; git reset -q --hard origin/transform-parameter-jacobians~$k; cd ..; run "commit $((3-k)) as it is" ""; done;;
+        full) run "final full" "";;
+        reg) mkdir p; cp w/reg.cxx p/; printf 'cmake_minimum_required(VERSION 3.22)\nproject(p CXX)\nfind_package(ITK COMPONENTS ITKRegistrationMethodsv4 REQUIRED)\ninclude(${ITK_USE_FILE} OPTIONAL)\nadd_executable(reg reg.cxx)\ntarget_link_libraries(reg ${ITK_LIBRARIES})\n' > p/CMakeLists.txt
+          cmake --build B > m.txt 2>&1 || tail -5 m.txt
+          for k in new old; do [ $k = old ] && (cd I; git checkout -q HEAD~3 -- $M/include); rm -rf PB; cmake -S p -B PB -G Ninja -DITK_DIR=$PWD/B -DCMAKE_BUILD_TYPE=Release > c2.txt 2>&1 || tail -9 c2.txt; cmake --build PB 2>&1 | grep -A3 'error' | head -20 | sed 's/^/CASE /'; echo "CASE == $k"; PB/reg; done;;
+        esac; true
