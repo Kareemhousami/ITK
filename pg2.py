@@ -3,7 +3,7 @@ E=itk.MathematicalMorphologyEnums; rng=np.random.default_rng(int(sys.argv[1])); 
 def flt(f,im,k,a,K):
     I=type(im); o=dict(dil=itk.GrayscaleDilateImageFilter,ero=itk.GrayscaleErodeImageFilter,open=itk.GrayscaleMorphologicalOpeningImageFilter,close=itk.GrayscaleMorphologicalClosingImageFilter)[f][I,I,K].New(Input=im,Kernel=k); d=o.GetAlgorithm(); o.SetAlgorithm(a); o.Update(); return itk.array_from_image(o.GetOutput()),d
 # 1. what a single bright point becomes
-K=itk.FlatStructuringElement[2]; k=K.Polygon([1,1],4); print('ITK lines',[tuple(l) for l in k.GetLines()],'kernel',[int(k.GetElement(i)) for i in range(k.Size())])
+K=itk.FlatStructuringElement[2]; k=K.Polygon([1,1],4); print('kernel',[int(k.GetElement(i)) for i in range(k.Size())])
 v=np.zeros((9,9),np.uint8); v[4,4]=9; im=itk.image_from_array(v)
 for a in('BASIC','VHGW','ANCHOR'): r,d=flt('dil',im,k,getattr(E,'Algorithm_'+a),K); print('ITK',a,'default',d,[(int(y)-4,int(x)-4) for y,x in np.argwhere(r)])
 v=rng.integers(0,50,(7,9)).astype(np.uint8); im=itk.image_from_array(v)
