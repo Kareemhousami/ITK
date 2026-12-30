@@ -1,0 +1,676 @@
+m (1)	Current runner version: '2.338.2'
+m (1)	##[group]Runner Image Provisioner
+m (1)	Hosted Compute Agent
+m (1)	Version: 20261111.635
+m (1)	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+m (1)	Build Date: 2026-11-11T01:49:01Z
+m (1)	Worker ID: {c6591cd4-67c5-4c58-8900-8648cbfa527f}
+m (1)	Region: us-east-1
+m (1)	Cloud: AWS
+m (1)	##[endgroup]
+m (1)	##[group]Operating System
+m (1)	Ubuntu
+m (1)	24.04.5
+m (1)	LTS
+m (1)	##[endgroup]
+m (1)	##[group]Runner Image
+m (1)	Image: ubuntu-24.04
+m (1)	Version: 20261129.29.1
+m (1)	Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+m (1)	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+m (1)	##[endgroup]
+m (1)	##[group]GITHUB_TOKEN Permissions
+m (1)	Contents: read
+m (1)	Metadata: read
+m (1)	##[endgroup]
+m (1)	Secret source: Actions
+m (1)	Cache mode: write
+m (1)	Prepare workflow directory
+m (1)	Prepare all required actions
+m (1)	Getting action download info
+m (1)	Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+m (1)	Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+m (1)	Complete job name: m (1)
+m (1)	##[group]Run actions/checkout@v4
+m (1)	with:
+m (1)	  repository: Kareemhousami/ITK
+m (1)	  token: ***
+m (1)	  ssh-strict: true
+m (1)	  ssh-user: git
+m (1)	  persist-credentials: true
+m (1)	  clean: true
+m (1)	  sparse-checkout-cone-mode: true
+m (1)	  fetch-depth: 1
+m (1)	  fetch-tags: false
+m (1)	  show-progress: true
+m (1)	  lfs: false
+m (1)	  submodules: false
+m (1)	  set-safe-directory: true
+m (1)	  allow-unsafe-pr-checkout: false
+m (1)	##[endgroup]
+m (1)	Syncing repository: Kareemhousami/ITK
+m (1)	##[group]Getting Git version info
+m (1)	Working directory is '/home/runner/work/ITK/ITK'
+m (1)	[command]/usr/bin/git version
+m (1)	git version 2.56.1
+m (1)	##[endgroup]
+m (1)	Temporarily overriding HOME='/home/runner/work/_temp/31ab259b-965f-4e60-8187-37a73f332139' before making global git config changes
+m (1)	Adding repository directory to the temporary git global config as a safe directory
+m (1)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (1)	Deleting the contents of '/home/runner/work/ITK/ITK'
+m (1)	##[group]Initializing the repository
+m (1)	[command]/usr/bin/git init /home/runner/work/ITK/ITK
+m (1)	hint: Using 'master' as the name for the initial branch. This default branch name
+m (1)	hint: will change to "main" in Git 3.0. To configure the initial branch name
+m (1)	hint: to use in all of your new repositories, which will suppress this warning,
+m (1)	hint: call:
+m (1)	hint:
+m (1)	hint: 
+m (1)	hint:
+m (1)	hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+m (1)	hint: 'development'. The just-created branch can be renamed via this command:
+m (1)	hint:
+m (1)	hint: 
+m (1)	hint:
+m (1)	hint: Disable this message with "git config set advice.defaultBranchName false"
+m (1)	Initialized empty Git repository in /home/runner/work/ITK/ITK/.git/
+m (1)	[command]/usr/bin/git remote add origin https://github.com/Kareemhousami/ITK
+m (1)	##[endgroup]
+m (1)	##[group]Disabling automatic garbage collection
+m (1)	[command]/usr/bin/git config --local gc.auto 0
+m (1)	##[endgroup]
+m (1)	##[group]Setting up auth
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (1)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (1)	[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+m (1)	##[endgroup]
+m (1)	##[group]Fetching the repository
+m (1)	[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ec043fb8e8929a81fa3ec3a7ec06c66735196d81:refs/remotes/origin/ci/morph
+m (1)	From https://github.com/Kareemhousami/ITK
+m (1)	 * [new ref]         ec043fb8e8929a81fa3ec3a7ec06c66735196d81 -> origin/ci/morph
+m (1)	##[endgroup]
+m (1)	##[group]Determining the checkout info
+m (1)	##[endgroup]
+m (1)	[command]/usr/bin/git sparse-checkout disable
+m (1)	[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+m (1)	##[group]Checking out the ref
+m (1)	[command]/usr/bin/git checkout --progress --force -B ci/morph refs/remotes/origin/ci/morph
+m (1)	Switched to a new branch 'ci/morph'
+m (1)	branch 'ci/morph' set up to track 'origin/ci/morph'.
+m (1)	##[endgroup]
+m (1)	[command]/usr/bin/git log -1 --format=%H
+m (1)	ec043fb8e8929a81fa3ec3a7ec06c66735196d81
+m (1)	##[group]Run actions/cache@v4
+m (1)	with:
+m (1)	  path: I
+m (1)	B
+m (1)	  key: itkmorph-1
+m (1)	  enableCrossOsArchive: false
+m (1)	  fail-on-cache-miss: false
+m (1)	  lookup-only: false
+m (1)	  save-always: false
+m (1)	##[endgroup]
+m (1)	(node:2085) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (1)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (1)	Cache not found for input keys: itkmorph-1
+m (1)	##[group]Run sudo apt-get install -y -q ninja-build >/dev/null
+m (1)	shell: /usr/bin/bash -e {0}
+m (1)	##[endgroup]
+m (1)	
+m (1)	Running kernel seems to be up-to-date.
+m (1)	
+m (1)	No services need to be restarted.
+m (1)	
+m (1)	No containers need to be restarted.
+m (1)	
+m (1)	No user sessions are running outdated binaries.
+m (1)	
+m (1)	No VM guests are running outdated hypervisor (qemu) binaries on this host.
+m (1)	CASE ITK a2a9ebae
+m (1)	CASE lines tested 182400
+m (1)	CASE anchor close line wrong by size: 3:11315 5:11063 7:11073 9:11071 11:11070 13:11074 15:11068 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 2:2100 3:2100 4:2072 5:2071 6:2067 7:2070 8:2062 9:2075 10:2059 11:2087 12:2093 13:2093 14:2098 15:2098 16:2097 17:2095 18:2100 19:2099 20:2100 21:2099 22:2099 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (1)	CASE anchor dilate line wrong by size: 3:8030 5:5772 7:4509 9:3889 11:3464 13:3333 15:3284 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:10 4:121 5:195 6:267 7:293 8:318 9:334 10:405 11:500 12:567 13:634 14:695 15:703 16:774 17:830 18:846 19:896 20:928 21:959 22:1014 23:1009 24:1017 25:1028 26:1088 27:1093 28:1107 29:1104 30:1159 31:1107 32:1133 33:1166 34:1090 35:988 36:866 37:715 38:528 39:294
+m (1)	CASE anchor erode line wrong by size: 3:8056 5:5658 7:4539 9:3856 11:3566 13:3360 15:3333 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:14 4:141 5:199 6:280 7:271 8:295 9:329 10:415 11:501 12:551 13:630 14:699 15:723 16:777 17:812 18:842 19:910 20:929 21:947 22:1009 23:1021 24:1034 25:1067 26:1061 27:1082 28:1108 29:1111 30:1132 31:1141 32:1170 33:1163 34:1107 35:987 36:878 37:708 38:527 39:297
+m (1)	CASE anchor open line wrong by size: 3:11329 5:11065 7:11065 9:11073 11:11074 13:11061 15:11073 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 2:2100 3:2100 4:2077 5:2065 6:2065 7:2075 8:2068 9:2060 10:2071 11:2079 12:2095 13:2096 14:2094 15:2098 16:2098 17:2100 18:2099 19:2100 20:2100 21:2100 22:2100 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (1)	CASE all: lines tested 182400
+m (1)	CASE all: anchor close line wrong by size: 3:11315 5:11363 7:11373 9:11371 11:11370 13:11374 15:11368 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 1:1800 2:2100 3:2100 4:2072 5:2071 6:2067 7:2070 8:2062 9:2075 10:2059 11:2087 12:2093 13:2093 14:2098 15:2098 16:2097 17:2095 18:2100 19:2099 20:2100 21:2099 22:2099 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (1)	CASE all: anchor dilate line wrong by size: 3:8030 5:5772 7:4509 9:3889 11:3464 13:3333 15:3284 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:10 4:121 5:195 6:267 7:293 8:318 9:334 10:405 11:500 12:567 13:634 14:695 15:703 16:774 17:830 18:846 19:896 20:928 21:959 22:1014 23:1009 24:1017 25:1028 26:1088 27:1093 28:1107 29:1104 30:1159 31:1107 32:1133 33:1166 34:1090 35:988 36:866 37:715 38:528 39:294
+m (1)	CASE all: anchor erode line wrong by size: 3:8056 5:5658 7:4539 9:3856 11:3566 13:3360 15:3333 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:14 4:141 5:199 6:280 7:271 8:295 9:329 10:415 11:501 12:551 13:630 14:699 15:723 16:777 17:812 18:842 19:910 20:929 21:947 22:1009 23:1021 24:1034 25:1067 26:1061 27:1082 28:1108 29:1111 30:1132 31:1141 32:1170 33:1163 34:1107 35:987 36:878 37:708 38:527 39:297
+m (1)	CASE all: anchor open line wrong by size: 3:11329 5:11365 7:11365 9:11373 11:11374 13:11361 15:11373 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 1:1800 2:2100 3:2100 4:2077 5:2065 6:2065 7:2075 8:2068 9:2060 10:2071 11:2079 12:2095 13:2096 14:2094 15:2098 16:2098 17:2100 18:2099 19:2100 20:2100 21:2100 22:2100 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (1)	CASE all exit 0
+m (1)	CASE runs 180 crashes 0 anchor=vhgw 98
+m (1)	CASE 2 r12 lines0 n9 open 0 close 0 dilate 108 erode 108 | vs BASIC: open 0 dilate 108
+m (1)	CASE 2 r2 lines3 n9 open 49 close 46 dilate 0 erode 0 | vs BASIC: open 33 dilate 11
+m (1)	CASE 2 r2 lines3 n24 open 264 close 255 dilate 0 erode 0 | vs BASIC: open 281 dilate 165
+m (1)	CASE 2 r3 lines3 n9 open 55 close 58 dilate 0 erode 0 | vs BASIC: open 46 dilate 20
+m (1)	CASE 2 r3 lines3 n24 open 271 close 229 dilate 0 erode 0 | vs BASIC: open 246 dilate 138
+m (1)	CASE 2 r5 lines3 n9 open 47 close 41 dilate 0 erode 0 | vs BASIC: open 40 dilate 11
+m (1)	CASE 2 r5 lines3 n24 open 229 close 160 dilate 0 erode 0 | vs BASIC: open 191 dilate 42
+m (1)	CASE 2 r8 lines3 n9 open 48 close 35 dilate 2 erode 2 | vs BASIC: open 65 dilate 17
+m (1)	CASE 2 r8 lines3 n24 open 170 close 158 dilate 2 erode 2 | vs BASIC: open 227 dilate 41
+m (1)	CASE 2 r12 lines3 n9 open 47 close 29 dilate 7 erode 7 | vs BASIC: open 53 dilate 7
+m (1)	CASE 2 r12 lines3 n24 open 121 close 91 dilate 6 erode 6 | vs BASIC: open 105 dilate 8
+m (1)	CASE 2 r3 lines5 n9 open 49 close 46 dilate 0 erode 0 | vs BASIC: open 43 dilate 23
+m (1)	CASE 2 r3 lines5 n24 open 273 close 315 dilate 0 erode 0 | vs BASIC: open 198 dilate 126
+m (1)	CASE 2 r5 lines5 n9 open 82 close 65 dilate 0 erode 0 | vs BASIC: open 68 dilate 26
+m (1)	CASE 2 r5 lines5 n24 open 286 close 311 dilate 0 erode 0 | vs BASIC: open 335 dilate 112
+m (1)	CASE 2 r8 lines5 n9 open 71 close 75 dilate 0 erode 0 | vs BASIC: open 86 dilate 15
+m (1)	CASE 2 r8 lines5 n24 open 278 close 272 dilate 0 erode 0 | vs BASIC: open 303 dilate 57
+m (1)	CASE 2 r12 lines5 n9 open 54 close 44 dilate 1 erode 1 | vs BASIC: open 57 dilate 1
+m (1)	CASE 2 r12 lines5 n24 open 230 close 210 dilate 1 erode 1 | vs BASIC: open 265 dilate 18
+m (1)	CASE 2 r5 lines6 n9 open 67 close 66 dilate 0 erode 0 | vs BASIC: open 66 dilate 21
+m (1)	CASE 2 r5 lines6 n24 open 253 close 274 dilate 0 erode 0 | vs BASIC: open 303 dilate 85
+m (1)	CASE 2 r8 lines6 n9 open 57 close 51 dilate 0 erode 0 | vs BASIC: open 51 dilate 7
+m (1)	CASE 2 r8 lines6 n24 open 227 close 212 dilate 0 erode 0 | vs BASIC: open 217 dilate 28
+m (1)	CASE 2 r12 lines6 n9 open 75 close 58 dilate 0 erode 0 | vs BASIC: open 72 dilate 2
+m (1)	CASE 2 r12 lines6 n24 open 220 close 229 dilate 0 erode 0 | vs BASIC: open 261 dilate 24
+m (1)	CASE 2 r5 lines7 n9 open 60 close 56 dilate 0 erode 0 | vs BASIC: open 79 dilate 26
+m (1)	CASE 2 r5 lines7 n24 open 299 close 238 dilate 0 erode 0 | vs BASIC: open 343 dilate 79
+m (1)	CASE 2 r8 lines7 n9 open 84 close 63 dilate 0 erode 0 | vs BASIC: open 84 dilate 13
+m (1)	CASE 2 r8 lines7 n24 open 292 close 308 dilate 0 erode 0 | vs BASIC: open 303 dilate 36
+m (1)	CASE 2 r12 lines7 n9 open 83 close 69 dilate 0 erode 0 | vs BASIC: open 82 dilate 3
+m (1)	CASE 2 r12 lines7 n24 open 250 close 229 dilate 0 erode 0 | vs BASIC: open 233 dilate 14
+m (1)	CASE 2 r5 lines8 n9 open 68 close 64 dilate 0 erode 0 | vs BASIC: open 66 dilate 24
+m (1)	CASE 2 r5 lines8 n24 open 286 close 331 dilate 0 erode 0 | vs BASIC: open 280 dilate 92
+m (1)	CASE 2 r8 lines8 n9 open 65 close 55 dilate 0 erode 0 | vs BASIC: open 65 dilate 14
+m (1)	CASE 2 r8 lines8 n24 open 254 close 238 dilate 0 erode 0 | vs BASIC: open 233 dilate 48
+m (1)	CASE 2 r12 lines8 n9 open 64 close 56 dilate 0 erode 0 | vs BASIC: open 59 dilate 4
+m (1)	CASE 2 r12 lines8 n24 open 210 close 196 dilate 0 erode 0 | vs BASIC: open 161 dilate 10
+m (1)	CASE 2 r5 lines9 n9 open 70 close 64 dilate 0 erode 0 | vs BASIC: open 64 dilate 16
+m (1)	CASE 2 r5 lines9 n24 open 352 close 289 dilate 0 erode 0 | vs BASIC: open 325 dilate 67
+m (1)	CASE 2 r8 lines9 n9 open 77 close 74 dilate 0 erode 0 | vs BASIC: open 65 dilate 11
+m (1)	CASE 2 r8 lines9 n24 open 294 close 272 dilate 0 erode 0 | vs BASIC: open 272 dilate 61
+m (1)	CASE 2 r12 lines9 n9 open 92 close 73 dilate 0 erode 0 | vs BASIC: open 81 dilate 1
+m (1)	CASE 2 r12 lines9 n24 open 294 close 233 dilate 0 erode 0 | vs BASIC: open 281 dilate 14
+m (1)	CASE 2 r8 lines10 n9 open 74 close 76 dilate 0 erode 0 | vs BASIC: open 89 dilate 14
+m (1)	CASE 2 r8 lines10 n24 open 273 close 282 dilate 0 erode 0 | vs BASIC: open 256 dilate 45
+m (1)	CASE 2 r12 lines10 n9 open 67 close 54 dilate 0 erode 0 | vs BASIC: open 64 dilate 0
+m (1)	CASE 2 r12 lines10 n24 open 274 close 247 dilate 0 erode 0 | vs BASIC: open 253 dilate 15
+m (1)	CASE 3 r12 lines0 n9 open 0 close 0 dilate 1620 erode 1620 | vs BASIC: open 0 dilate 1620
+m (1)	CASE 3 r2 lines6 n9 open 1163 close 1144 dilate 0 erode 0 | vs BASIC: open 1167 dilate 316
+m (1)	CASE 3 r2 lines6 n24 open 10627 close 10382 dilate 0 erode 0 | vs BASIC: open 12775 dilate 2830
+m (1)	CASE 3 r3 lines6 n9 open 1291 close 1249 dilate 0 erode 0 | vs BASIC: open 962 dilate 152
+m (1)	CASE 3 r3 lines6 n24 open 11097 close 10904 dilate 0 erode 0 | vs BASIC: open 9315 dilate 876
+m (1)	CASE 3 r5 lines6 n9 open 1107 close 1024 dilate 0 erode 0 | vs BASIC: open 967 dilate 0
+m (1)	CASE 3 r5 lines6 n24 open 6208 close 5447 dilate 0 erode 0 | vs BASIC: open 5880 dilate 0
+m (1)	CASE 3 r8 lines6 n9 open 966 close 1082 dilate 24 erode 24 | vs BASIC: open 930 dilate 24
+m (1)	CASE 3 r8 lines6 n24 open 5090 close 4653 dilate 27 erode 27 | vs BASIC: open 4549 dilate 27
+m (1)	CASE 3 r12 lines6 n9 open 955 close 859 dilate 96 erode 96 | vs BASIC: open 860 dilate 96
+m (1)	CASE 3 r12 lines6 n24 open 2429 close 1840 dilate 216 erode 216 | vs BASIC: open 3594 dilate 216
+m (1)	CASE 3 r3 lines7 n9 open 110 close 146 dilate 0 erode 0 | vs BASIC: open 646 dilate 33
+m (1)	CASE 3 r3 lines7 n24 open 452 close 415 dilate 0 erode 0 | vs BASIC: open 6838 dilate 179
+m (1)	Post job cleanup.
+m (1)	(node:11117) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (1)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (1)	[command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ITK/ITK --files-from manifest.txt --use-compress-program zstdmt
+m (1)	Failed to save: Unable to reserve cache with key itkmorph-1, another job may be creating this cache.
+m (1)	Post job cleanup.
+m (1)	[command]/usr/bin/git version
+m (1)	git version 2.56.1
+m (1)	Temporarily overriding HOME='/home/runner/work/_temp/1156c9a6-b811-45b4-b31f-7525f9219e91' before making global git config changes
+m (1)	Adding repository directory to the temporary git global config as a safe directory
+m (1)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (1)	http.https://github.com/.extraheader
+m (1)	[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (1)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (1)	Cleaning up orphan processes
+m (1)	##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+m (3)	Current runner version: '2.338.2'
+m (3)	##[group]Runner Image Provisioner
+m (3)	Hosted Compute Agent
+m (3)	Version: 20261111.635
+m (3)	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+m (3)	Build Date: 2026-11-11T01:49:01Z
+m (3)	Worker ID: {824d6e0f-a8d7-4c51-8cb4-3954528d361c}
+m (3)	Region: centralus
+m (3)	Cloud: Azure
+m (3)	##[endgroup]
+m (3)	##[group]Operating System
+m (3)	Ubuntu
+m (3)	24.04.5
+m (3)	LTS
+m (3)	##[endgroup]
+m (3)	##[group]Runner Image
+m (3)	Image: ubuntu-24.04
+m (3)	Version: 20261129.29.1
+m (3)	Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+m (3)	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+m (3)	##[endgroup]
+m (3)	##[group]GITHUB_TOKEN Permissions
+m (3)	Contents: read
+m (3)	Metadata: read
+m (3)	##[endgroup]
+m (3)	Secret source: Actions
+m (3)	Cache mode: write
+m (3)	Prepare workflow directory
+m (3)	Prepare all required actions
+m (3)	Getting action download info
+m (3)	Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+m (3)	Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+m (3)	Complete job name: m (3)
+m (3)	##[group]Run actions/checkout@v4
+m (3)	with:
+m (3)	  repository: Kareemhousami/ITK
+m (3)	  token: ***
+m (3)	  ssh-strict: true
+m (3)	  ssh-user: git
+m (3)	  persist-credentials: true
+m (3)	  clean: true
+m (3)	  sparse-checkout-cone-mode: true
+m (3)	  fetch-depth: 1
+m (3)	  fetch-tags: false
+m (3)	  show-progress: true
+m (3)	  lfs: false
+m (3)	  submodules: false
+m (3)	  set-safe-directory: true
+m (3)	  allow-unsafe-pr-checkout: false
+m (3)	##[endgroup]
+m (3)	Syncing repository: Kareemhousami/ITK
+m (3)	##[group]Getting Git version info
+m (3)	Working directory is '/home/runner/work/ITK/ITK'
+m (3)	[command]/usr/bin/git version
+m (3)	git version 2.56.1
+m (3)	##[endgroup]
+m (3)	Temporarily overriding HOME='/home/runner/work/_temp/36e9d837-7f62-46c2-84af-46874fe43398' before making global git config changes
+m (3)	Adding repository directory to the temporary git global config as a safe directory
+m (3)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (3)	Deleting the contents of '/home/runner/work/ITK/ITK'
+m (3)	##[group]Initializing the repository
+m (3)	[command]/usr/bin/git init /home/runner/work/ITK/ITK
+m (3)	hint: Using 'master' as the name for the initial branch. This default branch name
+m (3)	hint: will change to "main" in Git 3.0. To configure the initial branch name
+m (3)	hint: to use in all of your new repositories, which will suppress this warning,
+m (3)	hint: call:
+m (3)	hint:
+m (3)	hint: 
+m (3)	hint:
+m (3)	hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+m (3)	hint: 'development'. The just-created branch can be renamed via this command:
+m (3)	hint:
+m (3)	hint: 
+m (3)	hint:
+m (3)	hint: Disable this message with "git config set advice.defaultBranchName false"
+m (3)	Initialized empty Git repository in /home/runner/work/ITK/ITK/.git/
+m (3)	[command]/usr/bin/git remote add origin https://github.com/Kareemhousami/ITK
+m (3)	##[endgroup]
+m (3)	##[group]Disabling automatic garbage collection
+m (3)	[command]/usr/bin/git config --local gc.auto 0
+m (3)	##[endgroup]
+m (3)	##[group]Setting up auth
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (3)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (3)	[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+m (3)	##[endgroup]
+m (3)	##[group]Fetching the repository
+m (3)	[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ec043fb8e8929a81fa3ec3a7ec06c66735196d81:refs/remotes/origin/ci/morph
+m (3)	From https://github.com/Kareemhousami/ITK
+m (3)	 * [new ref]         ec043fb8e8929a81fa3ec3a7ec06c66735196d81 -> origin/ci/morph
+m (3)	##[endgroup]
+m (3)	##[group]Determining the checkout info
+m (3)	##[endgroup]
+m (3)	[command]/usr/bin/git sparse-checkout disable
+m (3)	[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+m (3)	##[group]Checking out the ref
+m (3)	[command]/usr/bin/git checkout --progress --force -B ci/morph refs/remotes/origin/ci/morph
+m (3)	Switched to a new branch 'ci/morph'
+m (3)	branch 'ci/morph' set up to track 'origin/ci/morph'.
+m (3)	##[endgroup]
+m (3)	[command]/usr/bin/git log -1 --format=%H
+m (3)	ec043fb8e8929a81fa3ec3a7ec06c66735196d81
+m (3)	##[group]Run actions/cache@v4
+m (3)	with:
+m (3)	  path: I
+m (3)	B
+m (3)	  key: itkmorph-1
+m (3)	  enableCrossOsArchive: false
+m (3)	  fail-on-cache-miss: false
+m (3)	  lookup-only: false
+m (3)	  save-always: false
+m (3)	##[endgroup]
+m (3)	(node:2052) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (3)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (3)	Cache not found for input keys: itkmorph-1
+m (3)	##[group]Run sudo apt-get install -y -q ninja-build >/dev/null
+m (3)	shell: /usr/bin/bash -e {0}
+m (3)	##[endgroup]
+m (3)	
+m (3)	Running kernel seems to be up-to-date.
+m (3)	
+m (3)	No services need to be restarted.
+m (3)	
+m (3)	No containers need to be restarted.
+m (3)	
+m (3)	No user sessions are running outdated binaries.
+m (3)	
+m (3)	No VM guests are running outdated hypervisor (qemu) binaries on this host.
+m (3)	CASE ITK a2a9ebae
+m (3)	CASE lines tested 182400
+m (3)	CASE anchor close line wrong by size: 3:11315 5:11063 7:11073 9:11071 11:11070 13:11074 15:11068 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 2:2100 3:2100 4:2072 5:2071 6:2067 7:2070 8:2062 9:2075 10:2059 11:2087 12:2093 13:2093 14:2098 15:2098 16:2097 17:2095 18:2100 19:2099 20:2100 21:2099 22:2099 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (3)	CASE anchor dilate line wrong by size: 3:8030 5:5772 7:4509 9:3889 11:3464 13:3333 15:3284 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:10 4:121 5:195 6:267 7:293 8:318 9:334 10:405 11:500 12:567 13:634 14:695 15:703 16:774 17:830 18:846 19:896 20:928 21:959 22:1014 23:1009 24:1017 25:1028 26:1088 27:1093 28:1107 29:1104 30:1159 31:1107 32:1133 33:1166 34:1090 35:988 36:866 37:715 38:528 39:294
+m (3)	CASE anchor erode line wrong by size: 3:8056 5:5658 7:4539 9:3856 11:3566 13:3360 15:3333 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:14 4:141 5:199 6:280 7:271 8:295 9:329 10:415 11:501 12:551 13:630 14:699 15:723 16:777 17:812 18:842 19:910 20:929 21:947 22:1009 23:1021 24:1034 25:1067 26:1061 27:1082 28:1108 29:1111 30:1132 31:1141 32:1170 33:1163 34:1107 35:987 36:878 37:708 38:527 39:297
+m (3)	CASE anchor open line wrong by size: 3:11329 5:11065 7:11065 9:11073 11:11074 13:11061 15:11073 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 2:2100 3:2100 4:2077 5:2065 6:2065 7:2075 8:2068 9:2060 10:2071 11:2079 12:2095 13:2096 14:2094 15:2098 16:2098 17:2100 18:2099 19:2100 20:2100 21:2100 22:2100 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (3)	CASE all: lines tested 182400
+m (3)	CASE all: anchor close line wrong by size: 3:11315 5:11363 7:11373 9:11371 11:11370 13:11374 15:11368 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 1:1800 2:2100 3:2100 4:2072 5:2071 6:2067 7:2070 8:2062 9:2075 10:2059 11:2087 12:2093 13:2093 14:2098 15:2098 16:2097 17:2095 18:2100 19:2099 20:2100 21:2099 22:2099 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (3)	CASE all: anchor dilate line wrong by size: 3:8030 5:5772 7:4509 9:3889 11:3464 13:3333 15:3284 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:10 4:121 5:195 6:267 7:293 8:318 9:334 10:405 11:500 12:567 13:634 14:695 15:703 16:774 17:830 18:846 19:896 20:928 21:959 22:1014 23:1009 24:1017 25:1028 26:1088 27:1093 28:1107 29:1104 30:1159 31:1107 32:1133 33:1166 34:1090 35:988 36:866 37:715 38:528 39:294
+m (3)	CASE all: anchor erode line wrong by size: 3:8056 5:5658 7:4539 9:3856 11:3566 13:3360 15:3333 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:14 4:141 5:199 6:280 7:271 8:295 9:329 10:415 11:501 12:551 13:630 14:699 15:723 16:777 17:812 18:842 19:910 20:929 21:947 22:1009 23:1021 24:1034 25:1067 26:1061 27:1082 28:1108 29:1111 30:1132 31:1141 32:1170 33:1163 34:1107 35:987 36:878 37:708 38:527 39:297
+m (3)	CASE all: anchor open line wrong by size: 3:11329 5:11365 7:11365 9:11373 11:11374 13:11361 15:11373 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 1:1800 2:2100 3:2100 4:2077 5:2065 6:2065 7:2075 8:2068 9:2060 10:2071 11:2079 12:2095 13:2096 14:2094 15:2098 16:2098 17:2100 18:2099 19:2100 20:2100 21:2100 22:2100 23:2100 24:2100 25:2100 26:2100 27:2100 28:2100 29:2100 30:2100 31:2100 32:2100 33:2100 34:1800 35:1500 36:1200 37:900 38:600 39:300
+m (3)	CASE all exit 0
+m (3)	CASE runs 180 crashes 0 anchor=vhgw 98
+m (3)	CASE 2 r12 lines0 n9 open 0 close 0 dilate 108 erode 108 | vs BASIC: open 0 dilate 108
+m (3)	CASE 2 r2 lines3 n9 open 49 close 46 dilate 0 erode 0 | vs BASIC: open 33 dilate 11
+m (3)	CASE 2 r2 lines3 n24 open 264 close 255 dilate 0 erode 0 | vs BASIC: open 281 dilate 165
+m (3)	CASE 2 r3 lines3 n9 open 55 close 58 dilate 0 erode 0 | vs BASIC: open 46 dilate 20
+m (3)	CASE 2 r3 lines3 n24 open 271 close 229 dilate 0 erode 0 | vs BASIC: open 246 dilate 138
+m (3)	CASE 2 r5 lines3 n9 open 47 close 41 dilate 0 erode 0 | vs BASIC: open 40 dilate 11
+m (3)	CASE 2 r5 lines3 n24 open 229 close 160 dilate 0 erode 0 | vs BASIC: open 191 dilate 42
+m (3)	CASE 2 r8 lines3 n9 open 48 close 35 dilate 2 erode 2 | vs BASIC: open 65 dilate 17
+m (3)	CASE 2 r8 lines3 n24 open 170 close 158 dilate 2 erode 2 | vs BASIC: open 227 dilate 41
+m (3)	CASE 2 r12 lines3 n9 open 47 close 29 dilate 7 erode 7 | vs BASIC: open 53 dilate 7
+m (3)	CASE 2 r12 lines3 n24 open 121 close 91 dilate 6 erode 6 | vs BASIC: open 105 dilate 8
+m (3)	CASE 2 r3 lines5 n9 open 49 close 46 dilate 0 erode 0 | vs BASIC: open 43 dilate 23
+m (3)	CASE 2 r3 lines5 n24 open 273 close 315 dilate 0 erode 0 | vs BASIC: open 198 dilate 126
+m (3)	CASE 2 r5 lines5 n9 open 82 close 65 dilate 0 erode 0 | vs BASIC: open 68 dilate 26
+m (3)	CASE 2 r5 lines5 n24 open 286 close 311 dilate 0 erode 0 | vs BASIC: open 335 dilate 112
+m (3)	CASE 2 r8 lines5 n9 open 71 close 75 dilate 0 erode 0 | vs BASIC: open 86 dilate 15
+m (3)	CASE 2 r8 lines5 n24 open 278 close 272 dilate 0 erode 0 | vs BASIC: open 303 dilate 57
+m (3)	CASE 2 r12 lines5 n9 open 54 close 44 dilate 1 erode 1 | vs BASIC: open 57 dilate 1
+m (3)	CASE 2 r12 lines5 n24 open 230 close 210 dilate 1 erode 1 | vs BASIC: open 265 dilate 18
+m (3)	CASE 2 r5 lines6 n9 open 67 close 66 dilate 0 erode 0 | vs BASIC: open 66 dilate 21
+m (3)	CASE 2 r5 lines6 n24 open 253 close 274 dilate 0 erode 0 | vs BASIC: open 303 dilate 85
+m (3)	CASE 2 r8 lines6 n9 open 57 close 51 dilate 0 erode 0 | vs BASIC: open 51 dilate 7
+m (3)	CASE 2 r8 lines6 n24 open 227 close 212 dilate 0 erode 0 | vs BASIC: open 217 dilate 28
+m (3)	CASE 2 r12 lines6 n9 open 75 close 58 dilate 0 erode 0 | vs BASIC: open 72 dilate 2
+m (3)	CASE 2 r12 lines6 n24 open 220 close 229 dilate 0 erode 0 | vs BASIC: open 261 dilate 24
+m (3)	CASE 2 r5 lines7 n9 open 60 close 56 dilate 0 erode 0 | vs BASIC: open 79 dilate 26
+m (3)	CASE 2 r5 lines7 n24 open 299 close 238 dilate 0 erode 0 | vs BASIC: open 343 dilate 79
+m (3)	CASE 2 r8 lines7 n9 open 84 close 63 dilate 0 erode 0 | vs BASIC: open 84 dilate 13
+m (3)	CASE 2 r8 lines7 n24 open 292 close 308 dilate 0 erode 0 | vs BASIC: open 303 dilate 36
+m (3)	CASE 2 r12 lines7 n9 open 83 close 69 dilate 0 erode 0 | vs BASIC: open 82 dilate 3
+m (3)	CASE 2 r12 lines7 n24 open 250 close 229 dilate 0 erode 0 | vs BASIC: open 233 dilate 14
+m (3)	CASE 2 r5 lines8 n9 open 68 close 64 dilate 0 erode 0 | vs BASIC: open 66 dilate 24
+m (3)	CASE 2 r5 lines8 n24 open 286 close 331 dilate 0 erode 0 | vs BASIC: open 280 dilate 92
+m (3)	CASE 2 r8 lines8 n9 open 65 close 55 dilate 0 erode 0 | vs BASIC: open 65 dilate 14
+m (3)	CASE 2 r8 lines8 n24 open 254 close 238 dilate 0 erode 0 | vs BASIC: open 233 dilate 48
+m (3)	CASE 2 r12 lines8 n9 open 64 close 56 dilate 0 erode 0 | vs BASIC: open 59 dilate 4
+m (3)	CASE 2 r12 lines8 n24 open 210 close 196 dilate 0 erode 0 | vs BASIC: open 161 dilate 10
+m (3)	CASE 2 r5 lines9 n9 open 70 close 64 dilate 0 erode 0 | vs BASIC: open 64 dilate 16
+m (3)	CASE 2 r5 lines9 n24 open 352 close 289 dilate 0 erode 0 | vs BASIC: open 325 dilate 67
+m (3)	CASE 2 r8 lines9 n9 open 77 close 74 dilate 0 erode 0 | vs BASIC: open 65 dilate 11
+m (3)	CASE 2 r8 lines9 n24 open 294 close 272 dilate 0 erode 0 | vs BASIC: open 272 dilate 61
+m (3)	CASE 2 r12 lines9 n9 open 92 close 73 dilate 0 erode 0 | vs BASIC: open 81 dilate 1
+m (3)	CASE 2 r12 lines9 n24 open 294 close 233 dilate 0 erode 0 | vs BASIC: open 281 dilate 14
+m (3)	CASE 2 r8 lines10 n9 open 74 close 76 dilate 0 erode 0 | vs BASIC: open 89 dilate 14
+m (3)	CASE 2 r8 lines10 n24 open 273 close 282 dilate 0 erode 0 | vs BASIC: open 256 dilate 45
+m (3)	CASE 2 r12 lines10 n9 open 67 close 54 dilate 0 erode 0 | vs BASIC: open 64 dilate 0
+m (3)	CASE 2 r12 lines10 n24 open 274 close 247 dilate 0 erode 0 | vs BASIC: open 253 dilate 15
+m (3)	CASE 3 r12 lines0 n9 open 0 close 0 dilate 1620 erode 1620 | vs BASIC: open 0 dilate 1620
+m (3)	CASE 3 r2 lines6 n9 open 1163 close 1144 dilate 0 erode 0 | vs BASIC: open 1167 dilate 316
+m (3)	CASE 3 r2 lines6 n24 open 10627 close 10382 dilate 0 erode 0 | vs BASIC: open 12775 dilate 2830
+m (3)	CASE 3 r3 lines6 n9 open 1291 close 1249 dilate 0 erode 0 | vs BASIC: open 962 dilate 152
+m (3)	CASE 3 r3 lines6 n24 open 11097 close 10904 dilate 0 erode 0 | vs BASIC: open 9315 dilate 876
+m (3)	CASE 3 r5 lines6 n9 open 1107 close 1024 dilate 0 erode 0 | vs BASIC: open 967 dilate 0
+m (3)	CASE 3 r5 lines6 n24 open 6208 close 5447 dilate 0 erode 0 | vs BASIC: open 5880 dilate 0
+m (3)	CASE 3 r8 lines6 n9 open 966 close 1082 dilate 24 erode 24 | vs BASIC: open 930 dilate 24
+m (3)	CASE 3 r8 lines6 n24 open 5090 close 4653 dilate 27 erode 27 | vs BASIC: open 4549 dilate 27
+m (3)	CASE 3 r12 lines6 n9 open 955 close 859 dilate 96 erode 96 | vs BASIC: open 860 dilate 96
+m (3)	CASE 3 r12 lines6 n24 open 2429 close 1840 dilate 216 erode 216 | vs BASIC: open 3594 dilate 216
+m (3)	CASE 3 r3 lines7 n9 open 110 close 146 dilate 0 erode 0 | vs BASIC: open 646 dilate 33
+m (3)	CASE 3 r3 lines7 n24 open 452 close 415 dilate 0 erode 0 | vs BASIC: open 6838 dilate 179
+m (3)	Post job cleanup.
+m (3)	(node:11128) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (3)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (3)	[command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ITK/ITK --files-from manifest.txt --use-compress-program zstdmt
+m (3)	Failed to save: Unable to reserve cache with key itkmorph-1, another job may be creating this cache.
+m (3)	Post job cleanup.
+m (3)	[command]/usr/bin/git version
+m (3)	git version 2.56.1
+m (3)	Temporarily overriding HOME='/home/runner/work/_temp/c33014d2-8fe6-4f43-b471-14208fbecef6' before making global git config changes
+m (3)	Adding repository directory to the temporary git global config as a safe directory
+m (3)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (3)	http.https://github.com/.extraheader
+m (3)	[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (3)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (3)	Cleaning up orphan processes
+m (3)	##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+m (old)	Current runner version: '2.338.2'
+m (old)	##[group]Runner Image Provisioner
+m (old)	Hosted Compute Agent
+m (old)	Version: 20261111.635
+m (old)	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+m (old)	Build Date: 2026-11-11T01:49:01Z
+m (old)	Worker ID: {31c37618-f2ed-4fe1-942a-6f444dc8c565}
+m (old)	Region: us-east-1
+m (old)	Cloud: AWS
+m (old)	##[endgroup]
+m (old)	##[group]Operating System
+m (old)	Ubuntu
+m (old)	24.04.5
+m (old)	LTS
+m (old)	##[endgroup]
+m (old)	##[group]Runner Image
+m (old)	Image: ubuntu-24.04
+m (old)	Version: 20261129.29.1
+m (old)	Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+m (old)	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+m (old)	##[endgroup]
+m (old)	##[group]GITHUB_TOKEN Permissions
+m (old)	Contents: read
+m (old)	Metadata: read
+m (old)	##[endgroup]
+m (old)	Secret source: Actions
+m (old)	Cache mode: write
+m (old)	Prepare workflow directory
+m (old)	Prepare all required actions
+m (old)	Getting action download info
+m (old)	Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+m (old)	Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+m (old)	Complete job name: m (old)
+m (old)	##[group]Run actions/checkout@v4
+m (old)	with:
+m (old)	  repository: Kareemhousami/ITK
+m (old)	  token: ***
+m (old)	  ssh-strict: true
+m (old)	  ssh-user: git
+m (old)	  persist-credentials: true
+m (old)	  clean: true
+m (old)	  sparse-checkout-cone-mode: true
+m (old)	  fetch-depth: 1
+m (old)	  fetch-tags: false
+m (old)	  show-progress: true
+m (old)	  lfs: false
+m (old)	  submodules: false
+m (old)	  set-safe-directory: true
+m (old)	  allow-unsafe-pr-checkout: false
+m (old)	##[endgroup]
+m (old)	Syncing repository: Kareemhousami/ITK
+m (old)	##[group]Getting Git version info
+m (old)	Working directory is '/home/runner/work/ITK/ITK'
+m (old)	[command]/usr/bin/git version
+m (old)	git version 2.56.1
+m (old)	##[endgroup]
+m (old)	Temporarily overriding HOME='/home/runner/work/_temp/31f6513e-704c-4a86-88c2-ad8a0dea121a' before making global git config changes
+m (old)	Adding repository directory to the temporary git global config as a safe directory
+m (old)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (old)	Deleting the contents of '/home/runner/work/ITK/ITK'
+m (old)	##[group]Initializing the repository
+m (old)	[command]/usr/bin/git init /home/runner/work/ITK/ITK
+m (old)	hint: Using 'master' as the name for the initial branch. This default branch name
+m (old)	hint: will change to "main" in Git 3.0. To configure the initial branch name
+m (old)	hint: to use in all of your new repositories, which will suppress this warning,
+m (old)	hint: call:
+m (old)	hint:
+m (old)	hint: 
+m (old)	hint:
+m (old)	hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+m (old)	hint: 'development'. The just-created branch can be renamed via this command:
+m (old)	hint:
+m (old)	hint: 
+m (old)	hint:
+m (old)	hint: Disable this message with "git config set advice.defaultBranchName false"
+m (old)	Initialized empty Git repository in /home/runner/work/ITK/ITK/.git/
+m (old)	[command]/usr/bin/git remote add origin https://github.com/Kareemhousami/ITK
+m (old)	##[endgroup]
+m (old)	##[group]Disabling automatic garbage collection
+m (old)	[command]/usr/bin/git config --local gc.auto 0
+m (old)	##[endgroup]
+m (old)	##[group]Setting up auth
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (old)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (old)	[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+m (old)	##[endgroup]
+m (old)	##[group]Fetching the repository
+m (old)	[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ec043fb8e8929a81fa3ec3a7ec06c66735196d81:refs/remotes/origin/ci/morph
+m (old)	From https://github.com/Kareemhousami/ITK
+m (old)	 * [new ref]         ec043fb8e8929a81fa3ec3a7ec06c66735196d81 -> origin/ci/morph
+m (old)	##[endgroup]
+m (old)	##[group]Determining the checkout info
+m (old)	##[endgroup]
+m (old)	[command]/usr/bin/git sparse-checkout disable
+m (old)	[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+m (old)	##[group]Checking out the ref
+m (old)	[command]/usr/bin/git checkout --progress --force -B ci/morph refs/remotes/origin/ci/morph
+m (old)	Switched to a new branch 'ci/morph'
+m (old)	branch 'ci/morph' set up to track 'origin/ci/morph'.
+m (old)	##[endgroup]
+m (old)	[command]/usr/bin/git log -1 --format=%H
+m (old)	ec043fb8e8929a81fa3ec3a7ec06c66735196d81
+m (old)	##[group]Run actions/cache@v4
+m (old)	with:
+m (old)	  path: I
+m (old)	B
+m (old)	  key: itkmorph-1
+m (old)	  enableCrossOsArchive: false
+m (old)	  fail-on-cache-miss: false
+m (old)	  lookup-only: false
+m (old)	  save-always: false
+m (old)	##[endgroup]
+m (old)	(node:2067) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (old)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (old)	Cache not found for input keys: itkmorph-1
+m (old)	##[group]Run sudo apt-get install -y -q ninja-build >/dev/null
+m (old)	shell: /usr/bin/bash -e {0}
+m (old)	##[endgroup]
+m (old)	
+m (old)	Running kernel seems to be up-to-date.
+m (old)	
+m (old)	No services need to be restarted.
+m (old)	
+m (old)	No containers need to be restarted.
+m (old)	
+m (old)	No user sessions are running outdated binaries.
+m (old)	
+m (old)	No VM guests are running outdated hypervisor (qemu) binaries on this host.
+m (old)	CASE ITK a2a9ebae
+m (old)	CASE lines tested 182400
+m (old)	CASE anchor close line wrong by size: 1:11045 3:11315 5:11063 7:11073 9:11071 11:11070 13:11074 15:11068 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 2:2100 3:2400 4:2300 5:2324 6:2334 7:2351 8:2341 9:2349 10:2335 11:2377 12:2382 13:2387 14:2390 15:2384 16:2387 17:2390 18:2394 19:2393 20:2396 21:2396 22:2397 23:2394 24:2394 25:2397 26:2398 27:2398 28:2399 29:2398 30:2398 31:2400 32:2398 33:2400 34:2100 35:1800 36:1500 37:1200 38:899 39:600 40:299
+m (old)	CASE anchor dilate line wrong by size: 1:10699 3:8030 5:5772 7:4509 9:3889 11:3464 13:3333 15:3284 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:10 4:229 5:387 6:522 7:576 8:600 9:621 10:703 11:797 12:865 13:934 14:994 15:1003 16:1074 17:1130 18:1146 19:1196 20:1228 21:1259 22:1314 23:1309 24:1317 25:1328 26:1388 27:1393 28:1407 29:1404 30:1459 31:1407 32:1433 33:1466 34:1390 35:1288 36:1166 37:1015 38:828 39:594 40:300
+m (old)	CASE anchor erode line wrong by size: 1:10701 3:8056 5:5658 7:4539 9:3856 11:3566 13:3360 15:3333 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 3:14 4:248 5:400 6:532 7:547 8:579 9:620 10:710 11:798 12:850 13:929 14:999 15:1023 16:1077 17:1112 18:1142 19:1210 20:1229 21:1247 22:1309 23:1321 24:1334 25:1367 26:1361 27:1382 28:1408 29:1411 30:1432 31:1441 32:1470 33:1463 34:1407 35:1287 36:1178 37:1008 38:827 39:597 40:300
+m (old)	CASE anchor open line wrong by size: 1:11024 3:11329 5:11065 7:11065 9:11073 11:11074 13:11061 15:11073 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 2:2100 3:2400 4:2302 5:2314 6:2337 7:2352 8:2342 9:2336 10:2346 11:2365 12:2381 13:2383 14:2390 15:2386 16:2385 17:2395 18:2394 19:2397 20:2397 21:2396 22:2397 23:2395 24:2396 25:2392 26:2397 27:2400 28:2399 29:2398 30:2397 31:2400 32:2398 33:2399 34:2099 35:1800 36:1500 37:1199 38:900 39:600 40:300
+m (old)	/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+m (old)	CASE all exit 134
+m (old)	CASE runs 180 crashes 27 anchor=vhgw 44
+m (old)	CASE 2 r12 lines0 n9 open 0 close 0 dilate 108 erode 108 | vs BASIC: open 0 dilate 108
+m (old)	CASE 2 r1 lines3 n9 open 105 close 104 dilate 84 erode 84 | vs BASIC: open 105 dilate 84
+m (old)	CASE 2 r1 lines3 n24 open 619 close 623 dilate 526 erode 522 | vs BASIC: open 619 dilate 526
+m (old)	CASE 2 r2 lines3 n9 open 49 close 46 dilate 0 erode 0 | vs BASIC: open 33 dilate 11
+m (old)	CASE 2 r2 lines3 n24 open 264 close 255 dilate 0 erode 0 | vs BASIC: open 281 dilate 165
+m (old)	CASE 2 r3 lines3 n9 open 55 close 58 dilate 0 erode 0 | vs BASIC: open 46 dilate 20
+m (old)	CASE 2 r3 lines3 n24 open 271 close 229 dilate 0 erode 0 | vs BASIC: open 246 dilate 138
+m (old)	CASE 2 r5 lines3 n9 CRASH
+m (old)	CASE 2 r5 lines3 n24 CRASH
+m (old)	CASE 2 r8 lines3 n9 CRASH
+m (old)	CASE 2 r8 lines3 n24 CRASH
+m (old)	CASE 2 r12 lines3 n9 open 47 close 29 dilate 7 erode 7 | vs BASIC: open 53 dilate 7
+m (old)	CASE 2 r12 lines3 n24 open 121 close 91 dilate 6 erode 6 | vs BASIC: open 105 dilate 8
+m (old)	CASE 2 r1 lines4 n9 open 108 close 106 dilate 92 erode 89 | vs BASIC: open 108 dilate 92
+m (old)	CASE 2 r1 lines4 n24 open 635 close 628 dilate 566 erode 575 | vs BASIC: open 635 dilate 566
+m (old)	CASE 2 r2 lines4 n9 open 99 close 97 dilate 49 erode 44 | vs BASIC: open 99 dilate 49
+m (old)	CASE 2 r2 lines4 n24 open 590 close 580 dilate 329 erode 313 | vs BASIC: open 590 dilate 329
+m (old)	CASE 2 r1 lines5 n9 open 106 close 106 dilate 94 erode 90 | vs BASIC: open 106 dilate 94
+m (old)	CASE 2 r1 lines5 n24 open 636 close 636 dilate 578 erode 585 | vs BASIC: open 636 dilate 578
+m (old)	CASE 2 r2 lines5 n9 open 108 close 106 dilate 93 erode 92 | vs BASIC: open 108 dilate 93
+m (old)	CASE 2 r2 lines5 n24 open 637 close 634 dilate 577 erode 579 | vs BASIC: open 637 dilate 577
+m (old)	CASE 2 r3 lines5 n9 open 49 close 46 dilate 0 erode 0 | vs BASIC: open 43 dilate 23
+m (old)	CASE 2 r3 lines5 n24 open 273 close 315 dilate 0 erode 0 | vs BASIC: open 198 dilate 126
+m (old)	CASE 2 r5 lines5 n9 open 82 close 65 dilate 0 erode 0 | vs BASIC: open 68 dilate 26
+m (old)	CASE 2 r5 lines5 n24 open 286 close 311 dilate 0 erode 0 | vs BASIC: open 335 dilate 112
+m (old)	CASE 2 r8 lines5 n9 open 71 close 75 dilate 0 erode 0 | vs BASIC: open 86 dilate 15
+m (old)	CASE 2 r8 lines5 n24 CRASH
+m (old)	CASE 2 r12 lines5 n9 CRASH
+m (old)	CASE 2 r12 lines5 n24 CRASH
+m (old)	CASE 2 r1 lines6 n9 open 108 close 108 dilate 96 erode 91 | vs BASIC: open 108 dilate 96
+m (old)	CASE 2 r1 lines6 n24 open 636 close 637 dilate 600 erode 592 | vs BASIC: open 636 dilate 600
+m (old)	CASE 2 r2 lines6 n9 open 108 close 107 dilate 99 erode 97 | vs BASIC: open 108 dilate 99
+m (old)	CASE 2 r2 lines6 n24 open 636 close 635 dilate 600 erode 599 | vs BASIC: open 636 dilate 600
+m (old)	CASE 2 r3 lines6 n9 open 106 close 102 dilate 75 erode 56 | vs BASIC: open 106 dilate 75
+m (old)	CASE 2 r3 lines6 n24 open 614 close 612 dilate 433 erode 385 | vs BASIC: open 614 dilate 433
+m (old)	CASE 2 r5 lines6 n9 open 67 close 66 dilate 0 erode 0 | vs BASIC: open 66 dilate 21
+m (old)	CASE 2 r5 lines6 n24 open 253 close 274 dilate 0 erode 0 | vs BASIC: open 303 dilate 85
+m (old)	CASE 2 r8 lines6 n9 open 57 close 51 dilate 0 erode 0 | vs BASIC: open 51 dilate 7
+m (old)	CASE 2 r8 lines6 n24 open 227 close 212 dilate 0 erode 0 | vs BASIC: open 217 dilate 28
+m (old)	CASE 2 r12 lines6 n9 open 75 close 58 dilate 0 erode 0 | vs BASIC: open 72 dilate 2
+m (old)	CASE 2 r12 lines6 n24 open 220 close 229 dilate 0 erode 0 | vs BASIC: open 261 dilate 24
+m (old)	CASE 2 r1 lines7 n9 open 106 close 106 dilate 99 erode 95 | vs BASIC: open 106 dilate 99
+m (old)	CASE 2 r1 lines7 n24 open 640 close 634 dilate 607 erode 599 | vs BASIC: open 640 dilate 607
+m (old)	CASE 2 r2 lines7 n9 open 107 close 106 dilate 99 erode 96 | vs BASIC: open 107 dilate 99
+m (old)	CASE 2 r2 lines7 n24 open 640 close 634 dilate 606 erode 603 | vs BASIC: open 640 dilate 606
+m (old)	CASE 2 r3 lines7 n9 open 106 close 106 dilate 98 erode 98 | vs BASIC: open 106 dilate 98
+m (old)	CASE 2 r3 lines7 n24 open 641 close 633 dilate 603 erode 601 | vs BASIC: open 641 dilate 603
+m (old)	CASE 2 r5 lines7 n9 open 60 close 56 dilate 0 erode 0 | vs BASIC: open 79 dilate 26
+m (old)	CASE 2 r5 lines7 n24 open 299 close 238 dilate 0 erode 0 | vs BASIC: open 343 dilate 79
+m (old)	CASE 2 r8 lines7 n9 open 84 close 63 dilate 0 erode 0 | vs BASIC: open 84 dilate 13
+m (old)	CASE 2 r8 lines7 n24 CRASH
+m (old)	CASE 2 r12 lines7 n9 open 83 close 69 dilate 0 erode 0 | vs BASIC: open 82 dilate 3
+m (old)	CASE 2 r12 lines7 n24 CRASH
+m (old)	CASE 2 r1 lines8 n9 open 108 close 107 dilate 100 erode 95 | vs BASIC: open 108 dilate 100
+m (old)	CASE 2 r1 lines8 n24 open 641 close 633 dilate 609 erode 604 | vs BASIC: open 641 dilate 609
+m (old)	CASE 2 r2 lines8 n9 open 108 close 107 dilate 103 erode 95 | vs BASIC: open 108 dilate 103
+m (old)	CASE 2 r2 lines8 n24 open 638 close 631 dilate 610 erode 605 | vs BASIC: open 638 dilate 610
+m (old)	CASE 2 r3 lines8 n9 open 108 close 108 dilate 101 erode 98 | vs BASIC: open 108 dilate 101
+m (old)	CASE 2 r3 lines8 n24 open 642 close 633 dilate 607 erode 605 | vs BASIC: open 642 dilate 607
+m (old)	CASE 2 r5 lines8 n9 open 80 close 71 dilate 38 erode 4 | vs BASIC: open 84 dilate 39
+m (old)	Post job cleanup.
+m (old)	(node:11474) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (old)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (old)	[command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ITK/ITK --files-from manifest.txt --use-compress-program zstdmt
+m (old)	(node:11474) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+m (old)	Sent 84953179 of 84953179 (100.0%), 95.1 MBs/sec
+m (old)	Cache saved with key: itkmorph-1
+m (old)	Post job cleanup.
+m (old)	[command]/usr/bin/git version
+m (old)	git version 2.56.1
+m (old)	Temporarily overriding HOME='/home/runner/work/_temp/5d560a4a-5ea7-4c68-b7e3-eba286a22949' before making global git config changes
+m (old)	Adding repository directory to the temporary git global config as a safe directory
+m (old)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (old)	http.https://github.com/.extraheader
+m (old)	[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (old)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (old)	Cleaning up orphan processes
+m (old)	##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

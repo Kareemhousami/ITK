@@ -15,3 +15,4 @@ ed('itkAnchorErodeDilateLine.hxx','  if (bufflength <= m_Size / 2)\n','''  if (m
   }
   if (bufflength <= m_Size / 2)
 ''')
+ed('itkAnchorErodeDilateLine.hxx','if (StrictCompare(Extreme, inbuffer[i]))','if (StrictCompare(inbuffer[i], Extreme))')

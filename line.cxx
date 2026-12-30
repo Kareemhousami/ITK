@@ -19,9 +19,9 @@ int main(){
       for(int i=1;i<(int)L-1;++i){ P b=e[i]; for(int j=std::max(1,i-h);j<=std::min<int>(L-2,i+h);++j) if(better(b,e[j])) b=e[j]; o[i]=b; }
       auto cmp=[&](const V&r,const V&t,const char*nm){ for(unsigned i=1;i+1<L;++i) if(r[i]!=t[i]){ ++bad[nm][m]; ++badlen[nm][(int)L-(int)h]; return; } };
       V in=x,out(L+50,-777); in.resize(L+50,-555);
-      if(op){ itk::AnchorErodeDilateLine<P,GE> d; d.SetSize(m); d.DoLine(out,in,L);} else { itk::AnchorErodeDilateLine<P,LE> d; d.SetSize(m); d.DoLine(out,in,L);} cmp(out,e,op?"anchor dilate line":"anchor erode line");
+      if(op){ itk::AnchorErodeDilateLine<P,Gr> d; d.SetSize(m); d.DoLine(out,in,L);} else { itk::AnchorErodeDilateLine<P,Le> d; d.SetSize(m); d.DoLine(out,in,L);} cmp(out,e,op?"anchor dilate line":"anchor erode line");
       V b=x; b.resize(L+50, op?1000:-1000);
-      if(L!=unsigned(h+1)||getenv("ALL")){ if(op){ itk::AnchorOpenCloseLine<P,LE> d; d.SetSize(m); d.DoLine(b,L);} else { itk::AnchorOpenCloseLine<P,GE> d; d.SetSize(m); d.DoLine(b,L);} cmp(b,o,op?"anchor close line":"anchor open line"); }
+      if(L!=unsigned(h+1)||getenv("ALL")){ if(op){ itk::AnchorOpenCloseLine<P,Gr> d; d.SetSize(m); d.DoLine(b,L);} else { itk::AnchorOpenCloseLine<P,Le> d; d.SetSize(m); d.DoLine(b,L);} cmp(b,o,op?"anchor close line":"anchor open line"); }
     } }
   std::printf("CASE lines tested %ld\n",n*2);
   for(auto&a:bad){ std::printf("CASE %s wrong by size:",a.first.c_str()); for(auto&q:a.second) std::printf(" %d:%ld",q.first,q.second); std::printf(" | by length - size/2:"); for(auto&q:badlen[a.first]) std::printf(" %d:%ld",q.first,q.second); std::puts(""); }

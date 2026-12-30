@@ -22,4 +22,4 @@ jobs:
         for d in 2 3; do for l in 0 2 3 4 5 6 7 8 9 10 16; do for r in 1 2 3 5 8 12; do for n in 9 24; do
           [ $d = 3 ] && case $l in 0|6|7|10|16) ;; *) continue;; esac; [ $d = 2 ] && [ $l = 16 ] && continue
           o=$(PB/img $d $r $l $n 2>&1 | tail -1 | cut -c1-120); [ ${PIPESTATUS[0]} = 0 ] || true; [ -n "$o" ] || o=CRASH; echo "$d r$r lines$l n$n $o"; done; done; done; done > r.txt
-        echo "CASE runs $(wc -l < r.txt) crashes $(grep -c CRASH r.txt) anchor=vhgw $(grep -c 'open 0 close 0 dilate 0 erode 0' r.txt)"; grep -v 'open 0 close 0 dilate 0 erode 0' r.txt | head -60 | sed 's/^/CASE /'
+        echo "CASE runs $(wc -l < r.txt) crashes $(grep -c CRASH r.txt) anchor=vhgw $(grep -c 'open 0 close 0 dilate 0 erode 0' r.txt)"; grep -v 'open 0 close 0 dilate 0 erode 0' r.txt | grep -v 'dilate 0 erode 0' | cut -c1-70 | head -12 | sed 's/^/CASE /'
