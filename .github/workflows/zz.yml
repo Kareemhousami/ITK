@@ -1,0 +1,23 @@
+name: zz
+on: push
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {v: [steps, full, asan]}}
+    steps:
+    - uses: actions/checkout@v4
+      with: {path: w}
+    - run: |
+        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 6 -b moving-histogram-thin-images https://github.com/Kareemhousami/ITK.git I
+        X=""; [ ${{ matrix.v }} = asan ] && X="-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined"; L="-DModule_ITKMathematicalMorphology=ON"; [ ${{ matrix.v }} = full ] && L="$L -DModule_ITKImageStatistics=ON -DModule_ITKReview=ON -DModule_ITKImageFilterBase=ON -DModule_ITKBinaryMathematicalMorphology=ON -DModule_ITKLabelMap=ON"; [ ${{ matrix.v }} = steps ] && L="$L -DModule_ITKReview=ON -DModule_ITKImageStatistics=ON"
+        T=ON; cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=$T -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF $L "$X" > c.txt 2>&1 || tail -20 c.txt
+        run() { cmake --build B $3 > m.txt 2>&1 || grep -A3 'error' m.txt | head -12 | sed 's/^/CASE build: /'; grep -c 'warning:' m.txt | sed 's/^/CASE warnings /'; (cd B; ctest -j4 --timeout 600 $2 > ../t.txt 2>&1); echo "CASE == $1"; grep -E 'tests passed|\((Failed|SEGFAULT|Subprocess aborted|Not Run|Timeout|ILLEGAL)' t.txt | sort -u | head -14 | sed -E 's/^[ \t]*/CASE /'; }
+        if [ ${{ matrix.v }} = steps ]; then
+          mkdir p; cp w/ahe.cxx p/; printf 'cmake_minimum_required(VERSION 3.22)\nproject(p CXX)\nfind_package(ITK COMPONENTS ITKMathematicalMorphology ITKImageStatistics ITKReview REQUIRED)\ninclude(${ITK_USE_FILE} OPTIONAL)\nadd_executable(ahe ahe.cxx)\ntarget_link_libraries(ahe ${ITK_LIBRARIES})\n' > p/CMakeLists.txt
+          for k in old new; do if [ $k = old ]; then (cd I; git checkout -q HEAD~1 -- '*.hxx'); else (cd I; git checkout -q HEAD -- '*.hxx'); fi
+            run "new tests, $k source" "-R MovingHistogramThin"
+            rm -rf PB; cmake -S p -B PB -G Ninja -DITK_DIR=$PWD/B -DCMAKE_BUILD_TYPE=Release > c2.txt 2>&1 || tail -9 c2.txt; cmake --build PB 2>&1 | grep -A3 'error' | head -20 | sed 's/^/CASE /'
+            for w in 0 1; do for s in "9 8 7" "9 8 1" "9 1 7" "1 8 7" "9 8 2" "9 2 7" "2 8 7"; do echo "CASE $k filter$w size $s: $(PB/ahe $w $s 2>&1 | tail -1 | cut -c1-110) exit ${PIPESTATUS[0]}"; done; done; done
+        else run "final ${{ matrix.v }}" ""; fi; true
