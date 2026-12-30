@@ -7,11 +7,25 @@ jobs:
     timeout-minutes: 90
     strategy: {fail-fast: false, matrix: {v: [plain, asan]}}
     steps:
+    - uses: actions/checkout@v4
+      with: {path: M}
     - run: |
-        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 6 -b nifti-vector-region-read-5.4 https://github.com/Kareemhousami/ITK.git I
-        X=""; [ ${{ matrix.v }} = asan ] && X="-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -DCMAKE_C_FLAGS=-fsanitize=address"
-        L="-DModule_ITKIONIFTI=ON"; [ ${{ matrix.v }} = plain ] && L="$L -DModule_ITKIOImageBase=ON"
-        cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF $L "${X%% -DCMAKE_C*}" $( [ ${{ matrix.v }} = asan ] && echo -DCMAKE_C_FLAGS=-fsanitize=address ) > c.txt 2>&1 || tail -20 c.txt
-        run() { cmake --build B > m.txt 2>&1 || grep -A3 'error' m.txt | head -14 | sed 's/^/CASE build: /'; grep -c 'warning:' m.txt | sed 's/^/CASE warnings /'; (cd B; ctest -j4 --timeout 900 $2 --output-on-failure > ../t.txt 2>&1); echo "CASE == $1"; grep -E 'tests passed|\((Failed|SEGFAULT|Subprocess aborted|Not Run|Timeout|ILLEGAL|Bus)' t.txt | sort -u | head -24 | sed -E 's/^[ \t]*/CASE /'; grep -m3 -E 'ERROR: AddressSanitizer|SUMMARY: Addr|runtime error' t.txt | cut -c1-170 | sed 's/^/CASE /'; }
-        run "new source ${{ matrix.v }}, all" ""
-        (cd I; git checkout -q HEAD~1 -- Modules/IO/NIFTI/src); run "old source ${{ matrix.v }}, NIfTI tests" "-R Nifti"; true
+        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 6 -b nrrd-region-read https://github.com/Kareemhousami/ITK.git I
+        L="-DModule_ITKIONRRD=ON -DModule_ITKIOMeta=ON"; [ ${{ matrix.v }} = plain ] && L="$L -DModule_ITKIOImageBase=ON"
+        S=""; [ ${{ matrix.v }} = asan ] && S="-fsanitize=address,undefined"
+        cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF $L -DCMAKE_CXX_FLAGS="$S" -DCMAKE_C_FLAGS="$S" > c.txt 2>&1 || tail -20 c.txt
+        run() { cmake --build B > m.txt 2>&1 || grep -A3 'error' m.txt | head -20 | sed 's/^/CASE build: /'; grep 'warning:' m.txt | grep -i nrrd | head -5 | sed 's/^/CASE /'; (cd B; ctest -j4 --timeout 900 $2 --output-on-failure > ../t.txt 2>&1); echo "CASE == $1"; grep -E 'tests passed|\((Failed|SEGFAULT|Subprocess aborted|Not Run|Timeout|ILLEGAL|Bus)' t.txt | sort -u | head -24 | sed -E 's/^[ \t]*/CASE /'; grep -m4 -E 'ERROR: AddressSanitizer|SUMMARY: Addr|runtime error|Failure$' t.txt | cut -c1-170 | sed 's/^/CASE /'; }
+        bench() { [ ${{ matrix.v }} = plain ] || return; rm -rf bb; cmake -S M/bn -B bb -G Ninja -DCMAKE_BUILD_TYPE=Release -DITK_DIR=$PWD/B > bc.txt 2>&1 && cmake --build bb > bm.txt 2>&1 || (tail -5 bc.txt; grep -m5 error bm.txt) | sed 's/^/CASE bench: /'; for f in v.nrrd v.mha; do [ -f $f ] || bb/bn w $f; for n in 16 64 128 256; do bb/bn r $f $n; done; done; }
+        run "new source ${{ matrix.v }}, all" ""; bench
+        (cd I; git checkout -q HEAD~1 -- Modules/IO/NRRD/src Modules/IO/NRRD/include); run "old source ${{ matrix.v }}, NRRD tests" "-R [Nn]rrd"; bench; true
+  w:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+    - shell: bash
+      run: |
+        set +e; git clone -q --depth 6 -b nrrd-region-read https://github.com/Kareemhousami/ITK.git /d/I; cd /d
+        cmake -S I -B B -A x64 -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKIONRRD=ON > c.txt 2>&1 || tail -20 c.txt
+        cmake --build B --config Release -- -m -v:m > m.txt 2>&1 || grep -m12 'error' m.txt | sed 's/^/CASE build: /'
+        grep 'warning C' m.txt | grep -i nrrd | sort -u | head -5 | sed 's/^/CASE /'
+        cd B; ctest -C Release -j4 -R '[Nn]rrd' --output-on-failure > ../t.txt 2>&1; echo "CASE == windows, NRRD tests"; grep -E 'tests passed|\((Failed|SEGFAULT|Not Run|Timeout)|Failure$' ../t.txt | sort -u | head -20 | sed -E 's/^[ \t]*/CASE /'; true

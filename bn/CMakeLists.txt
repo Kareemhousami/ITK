@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(bn CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(ITK REQUIRED COMPONENTS ITKIONRRD ITKIOMeta ITKIOImageBase)
+include(${ITK_USE_FILE})
+add_executable(bn bn.cxx)
+target_link_libraries(bn ${ITK_LIBRARIES})
