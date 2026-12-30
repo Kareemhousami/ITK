@@ -2,13 +2,15 @@ name: zz
 on: push
 permissions: {contents: read}
 jobs:
-  q:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+  w:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {v: [new, old]}}
     steps:
-    - run: |
-        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 6 -b nrrd-region-read https://github.com/Kareemhousami/ITK.git I
-        cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKIONRRD=ON > c.txt 2>&1
-        cmake --build B --target ITKIONRRD > m.txt 2>&1; echo "CASE lib $?"; grep -E -A6 'error:|warning:|Error ' m.txt | grep -v 'Building C' | head -30 | sed 's/^/CASE /'
-        cmake --build B --target ITKIONRRDGTestDriver > m.txt 2>&1; echo "CASE test $?"; grep -E -A6 'error:|warning:' m.txt | grep -v 'Building C' | head -30 | sed 's/^/CASE /'
-        B/bin/ITKIONRRDGTestDriver > t.txt 2>&1; grep -E -A9 'Failure$|PASSED|FAILED' t.txt | head -60 | sed 's/^/CASE /'; true
+    - shell: bash
+      run: |
+        set +e; git clone -q --depth 6 -b nrrd-region-read https://github.com/Kareemhousami/ITK.git /d/I; cd /d
+        [ ${{ matrix.v }} = old ] && (cd I; git checkout -q HEAD~1)
+        cmake -S I -B B -A x64 -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKIONRRD=ON > c.txt 2>&1 || tail -20 c.txt
+        cmake --build B --config Release --target ITKIONRRDTestDriver ITKData -- -m -v:m > m.txt 2>&1; echo "CASE build $?"; grep -m12 'error' m.txt | sed 's/^/CASE build: /'
+        cd B; ctest -C Release -j4 -R 'itkNrrdImageIOTest' --output-on-failure > ../t.txt 2>&1; echo "CASE == ${{ matrix.v }}"; tail -90 ../t.txt | cut -c1-230 | sed 's/^/CASE /'; true
