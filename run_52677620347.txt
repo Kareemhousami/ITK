@@ -1,0 +1,507 @@
+m (old)	Current runner version: '2.338.2'
+m (old)	##[group]Runner Image Provisioner
+m (old)	Hosted Compute Agent
+m (old)	Version: 20261111.635
+m (old)	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+m (old)	Build Date: 2026-11-11T01:49:01Z
+m (old)	Worker ID: {7cce7dc4-3d8a-4524-8430-96db42328003}
+m (old)	Region: centralus
+m (old)	Cloud: Azure
+m (old)	##[endgroup]
+m (old)	##[group]Operating System
+m (old)	Ubuntu
+m (old)	24.04.5
+m (old)	LTS
+m (old)	##[endgroup]
+m (old)	##[group]Runner Image
+m (old)	Image: ubuntu-24.04
+m (old)	Version: 20261129.29.1
+m (old)	Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+m (old)	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+m (old)	##[endgroup]
+m (old)	##[group]GITHUB_TOKEN Permissions
+m (old)	Contents: read
+m (old)	Metadata: read
+m (old)	##[endgroup]
+m (old)	Secret source: Actions
+m (old)	Cache mode: write
+m (old)	Prepare workflow directory
+m (old)	Prepare all required actions
+m (old)	Getting action download info
+m (old)	Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+m (old)	Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+m (old)	Complete job name: m (old)
+m (old)	##[group]Run actions/checkout@v4
+m (old)	with:
+m (old)	  repository: Kareemhousami/ITK
+m (old)	  token: ***
+m (old)	  ssh-strict: true
+m (old)	  ssh-user: git
+m (old)	  persist-credentials: true
+m (old)	  clean: true
+m (old)	  sparse-checkout-cone-mode: true
+m (old)	  fetch-depth: 1
+m (old)	  fetch-tags: false
+m (old)	  show-progress: true
+m (old)	  lfs: false
+m (old)	  submodules: false
+m (old)	  set-safe-directory: true
+m (old)	  allow-unsafe-pr-checkout: false
+m (old)	##[endgroup]
+m (old)	Syncing repository: Kareemhousami/ITK
+m (old)	##[group]Getting Git version info
+m (old)	Working directory is '/home/runner/work/ITK/ITK'
+m (old)	[command]/usr/bin/git version
+m (old)	git version 2.56.1
+m (old)	##[endgroup]
+m (old)	Temporarily overriding HOME='/home/runner/work/_temp/13be3fc6-3561-4e8a-a711-ed25015a4b23' before making global git config changes
+m (old)	Adding repository directory to the temporary git global config as a safe directory
+m (old)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (old)	Deleting the contents of '/home/runner/work/ITK/ITK'
+m (old)	##[group]Initializing the repository
+m (old)	[command]/usr/bin/git init /home/runner/work/ITK/ITK
+m (old)	hint: Using 'master' as the name for the initial branch. This default branch name
+m (old)	hint: will change to "main" in Git 3.0. To configure the initial branch name
+m (old)	hint: to use in all of your new repositories, which will suppress this warning,
+m (old)	hint: call:
+m (old)	hint:
+m (old)	hint: 
+m (old)	hint:
+m (old)	hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+m (old)	hint: 'development'. The just-created branch can be renamed via this command:
+m (old)	hint:
+m (old)	hint: 
+m (old)	hint:
+m (old)	hint: Disable this message with "git config set advice.defaultBranchName false"
+m (old)	Initialized empty Git repository in /home/runner/work/ITK/ITK/.git/
+m (old)	[command]/usr/bin/git remote add origin https://github.com/Kareemhousami/ITK
+m (old)	##[endgroup]
+m (old)	##[group]Disabling automatic garbage collection
+m (old)	[command]/usr/bin/git config --local gc.auto 0
+m (old)	##[endgroup]
+m (old)	##[group]Setting up auth
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (old)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (old)	[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+m (old)	##[endgroup]
+m (old)	##[group]Fetching the repository
+m (old)	[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571:refs/remotes/origin/ci/morph
+m (old)	From https://github.com/Kareemhousami/ITK
+m (old)	 * [new ref]         0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571 -> origin/ci/morph
+m (old)	##[endgroup]
+m (old)	##[group]Determining the checkout info
+m (old)	##[endgroup]
+m (old)	[command]/usr/bin/git sparse-checkout disable
+m (old)	[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+m (old)	##[group]Checking out the ref
+m (old)	[command]/usr/bin/git checkout --progress --force -B ci/morph refs/remotes/origin/ci/morph
+m (old)	Switched to a new branch 'ci/morph'
+m (old)	branch 'ci/morph' set up to track 'origin/ci/morph'.
+m (old)	##[endgroup]
+m (old)	[command]/usr/bin/git log -1 --format=%H
+m (old)	0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571
+m (old)	##[group]Run actions/cache@v4
+m (old)	with:
+m (old)	  path: I
+m (old)	B
+m (old)	  key: itkmorph-1
+m (old)	  enableCrossOsArchive: false
+m (old)	  fail-on-cache-miss: false
+m (old)	  lookup-only: false
+m (old)	  save-always: false
+m (old)	##[endgroup]
+m (old)	(node:2061) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (old)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (old)	Cache hit for: itkmorph-1
+m (old)	(node:2061) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+m (old)	Received 84953179 of 84953179 (100.0%), 109.0 MBs/sec
+m (old)	Cache Size: ~81 MB (84953179 B)
+m (old)	[command]/usr/bin/tar -xf /home/runner/work/_temp/b004301c-ee94-4797-9ae3-47b1b012db47/cache.tzst -P -C /home/runner/work/ITK/ITK --use-compress-program unzstd
+m (old)	Cache restored successfully
+m (old)	Cache restored from key: itkmorph-1
+m (old)	##[group]Run sudo apt-get install -y -q ninja-build >/dev/null
+m (old)	shell: /usr/bin/bash -e {0}
+m (old)	##[endgroup]
+m (old)	
+m (old)	Running kernel seems to be up-to-date.
+m (old)	
+m (old)	No services need to be restarted.
+m (old)	
+m (old)	No containers need to be restarted.
+m (old)	
+m (old)	No user sessions are running outdated binaries.
+m (old)	
+m (old)	No VM guests are running outdated hypervisor (qemu) binaries on this host.
+m (old)	CASE ITK a2a9ebae
+m (old)	CASE lines tested 182400
+m (old)	CASE anchor close line wrong by size: 1:9853 | by length - size/2: 5:65 6:128 7:184 8:202 9:238 10:249 11:261 12:276 13:281 14:283 15:286 16:289 17:287 18:293 19:289 20:290 21:295 22:293 23:298 24:292 25:294 26:296 27:299 28:298 29:297 30:297 31:300 32:300 33:299 34:299 35:299 36:300 37:299 38:299 39:298 40:300
+m (old)	CASE anchor dilate line wrong by size: 1:10699 7:300 9:600 11:900 13:1200 15:1500 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 4:108 5:192 6:255 7:283 8:282 9:287 10:298 11:297 12:298 13:300 14:299 15:300 16:300 17:300 18:300 19:300 20:300 21:300 22:300 23:300 24:300 25:300 26:300 27:300 28:300 29:300 30:300 31:300 32:300 33:300 34:300 35:300 36:300 37:300 38:300 39:300 40:300
+m (old)	CASE anchor erode line wrong by size: 1:10701 7:300 9:600 11:900 13:1200 15:1500 | by length - size/2: -4:300 -3:600 -2:900 -1:1200 0:1500 4:107 5:201 6:252 7:276 8:284 9:291 10:295 11:297 12:299 13:299 14:300 15:300 16:300 17:300 18:300 19:300 20:300 21:300 22:300 23:300 24:300 25:300 26:300 27:300 28:300 29:300 30:300 31:300 32:300 33:300 34:300 35:300 36:300 37:300 38:300 39:300 40:300
+m (old)	CASE anchor open line wrong by size: 1:9887 | by length - size/2: 5:70 6:151 7:175 8:212 9:240 10:249 11:268 12:270 13:278 14:285 15:284 16:288 17:290 18:290 19:289 20:295 21:293 22:295 23:295 24:295 25:298 26:293 27:298 28:299 29:299 30:298 31:299 32:298 33:300 34:299 35:298 36:300 37:300 38:298 39:300 40:298
+m (old)	/usr/include/c++/13/bits/stl_vector.h:1128: std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+m (old)	CASE all exit 134
+m (old)	CASE runs 180 crashes 27 anchor=vhgw 44
+m (old)	CASE 2 r12 lines0 n9 open 0 close 0 dilate 108 erode 108 | vs BASIC: open 0
+m (old)	CASE 2 r1 lines3 n9 open 105 close 104 dilate 84 erode 84 | vs BASIC: open 
+m (old)	CASE 2 r1 lines3 n24 open 619 close 623 dilate 526 erode 522 | vs BASIC: op
+m (old)	CASE 2 r5 lines3 n9 CRASH
+m (old)	CASE 2 r5 lines3 n24 CRASH
+m (old)	CASE 2 r8 lines3 n9 CRASH
+m (old)	CASE 2 r8 lines3 n24 CRASH
+m (old)	CASE 2 r12 lines3 n9 open 47 close 29 dilate 7 erode 7 | vs BASIC: open 53 
+m (old)	CASE 2 r12 lines3 n24 open 121 close 91 dilate 6 erode 6 | vs BASIC: open 1
+m (old)	CASE 2 r1 lines4 n9 open 108 close 106 dilate 92 erode 89 | vs BASIC: open 
+m (old)	CASE 2 r1 lines4 n24 open 635 close 628 dilate 566 erode 575 | vs BASIC: op
+m (old)	CASE 2 r2 lines4 n9 open 99 close 97 dilate 49 erode 44 | vs BASIC: open 99
+m (old)	Post job cleanup.
+m (old)	Cache hit occurred on the primary key itkmorph-1, not saving cache.
+m (old)	(node:4125) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (old)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (old)	Post job cleanup.
+m (old)	[command]/usr/bin/git version
+m (old)	git version 2.56.1
+m (old)	Temporarily overriding HOME='/home/runner/work/_temp/4e498f1b-3aa8-4996-b98c-f04bece0f472' before making global git config changes
+m (old)	Adding repository directory to the temporary git global config as a safe directory
+m (old)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (old)	http.https://github.com/.extraheader
+m (old)	[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+m (old)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (old)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (old)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (old)	Cleaning up orphan processes
+m (old)	##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+m (1)	Current runner version: '2.338.2'
+m (1)	##[group]Runner Image Provisioner
+m (1)	Hosted Compute Agent
+m (1)	Version: 20261111.635
+m (1)	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+m (1)	Build Date: 2026-11-11T01:49:01Z
+m (1)	Worker ID: {c6467201-b1f1-4e4b-9af3-8f0b90a5348b}
+m (1)	Region: westus2
+m (1)	Cloud: Azure
+m (1)	##[endgroup]
+m (1)	##[group]Operating System
+m (1)	Ubuntu
+m (1)	24.04.5
+m (1)	LTS
+m (1)	##[endgroup]
+m (1)	##[group]Runner Image
+m (1)	Image: ubuntu-24.04
+m (1)	Version: 20261129.29.1
+m (1)	Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+m (1)	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+m (1)	##[endgroup]
+m (1)	##[group]GITHUB_TOKEN Permissions
+m (1)	Contents: read
+m (1)	Metadata: read
+m (1)	##[endgroup]
+m (1)	Secret source: Actions
+m (1)	Cache mode: write
+m (1)	Prepare workflow directory
+m (1)	Prepare all required actions
+m (1)	Getting action download info
+m (1)	Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+m (1)	Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+m (1)	Complete job name: m (1)
+m (1)	##[group]Run actions/checkout@v4
+m (1)	with:
+m (1)	  repository: Kareemhousami/ITK
+m (1)	  token: ***
+m (1)	  ssh-strict: true
+m (1)	  ssh-user: git
+m (1)	  persist-credentials: true
+m (1)	  clean: true
+m (1)	  sparse-checkout-cone-mode: true
+m (1)	  fetch-depth: 1
+m (1)	  fetch-tags: false
+m (1)	  show-progress: true
+m (1)	  lfs: false
+m (1)	  submodules: false
+m (1)	  set-safe-directory: true
+m (1)	  allow-unsafe-pr-checkout: false
+m (1)	##[endgroup]
+m (1)	Syncing repository: Kareemhousami/ITK
+m (1)	##[group]Getting Git version info
+m (1)	Working directory is '/home/runner/work/ITK/ITK'
+m (1)	[command]/usr/bin/git version
+m (1)	git version 2.56.1
+m (1)	##[endgroup]
+m (1)	Temporarily overriding HOME='/home/runner/work/_temp/c1e5db0d-76ec-4974-8a64-fcd6cb735568' before making global git config changes
+m (1)	Adding repository directory to the temporary git global config as a safe directory
+m (1)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (1)	Deleting the contents of '/home/runner/work/ITK/ITK'
+m (1)	##[group]Initializing the repository
+m (1)	[command]/usr/bin/git init /home/runner/work/ITK/ITK
+m (1)	hint: Using 'master' as the name for the initial branch. This default branch name
+m (1)	hint: will change to "main" in Git 3.0. To configure the initial branch name
+m (1)	hint: to use in all of your new repositories, which will suppress this warning,
+m (1)	hint: call:
+m (1)	hint:
+m (1)	hint: 
+m (1)	hint:
+m (1)	hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+m (1)	hint: 'development'. The just-created branch can be renamed via this command:
+m (1)	hint:
+m (1)	hint: 
+m (1)	hint:
+m (1)	hint: Disable this message with "git config set advice.defaultBranchName false"
+m (1)	Initialized empty Git repository in /home/runner/work/ITK/ITK/.git/
+m (1)	[command]/usr/bin/git remote add origin https://github.com/Kareemhousami/ITK
+m (1)	##[endgroup]
+m (1)	##[group]Disabling automatic garbage collection
+m (1)	[command]/usr/bin/git config --local gc.auto 0
+m (1)	##[endgroup]
+m (1)	##[group]Setting up auth
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (1)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (1)	[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+m (1)	##[endgroup]
+m (1)	##[group]Fetching the repository
+m (1)	[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571:refs/remotes/origin/ci/morph
+m (1)	From https://github.com/Kareemhousami/ITK
+m (1)	 * [new ref]         0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571 -> origin/ci/morph
+m (1)	##[endgroup]
+m (1)	##[group]Determining the checkout info
+m (1)	##[endgroup]
+m (1)	[command]/usr/bin/git sparse-checkout disable
+m (1)	[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+m (1)	##[group]Checking out the ref
+m (1)	[command]/usr/bin/git checkout --progress --force -B ci/morph refs/remotes/origin/ci/morph
+m (1)	Switched to a new branch 'ci/morph'
+m (1)	branch 'ci/morph' set up to track 'origin/ci/morph'.
+m (1)	##[endgroup]
+m (1)	[command]/usr/bin/git log -1 --format=%H
+m (1)	0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571
+m (1)	##[group]Run actions/cache@v4
+m (1)	with:
+m (1)	  path: I
+m (1)	B
+m (1)	  key: itkmorph-1
+m (1)	  enableCrossOsArchive: false
+m (1)	  fail-on-cache-miss: false
+m (1)	  lookup-only: false
+m (1)	  save-always: false
+m (1)	##[endgroup]
+m (1)	(node:2049) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (1)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (1)	Cache hit for: itkmorph-1
+m (1)	(node:2049) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+m (1)	Received 20971520 of 84953179 (24.7%), 20.0 MBs/sec
+m (1)	Received 84953179 of 84953179 (100.0%), 54.5 MBs/sec
+m (1)	Cache Size: ~81 MB (84953179 B)
+m (1)	[command]/usr/bin/tar -xf /home/runner/work/_temp/61051476-59cc-4137-b5bd-5604122e1cdf/cache.tzst -P -C /home/runner/work/ITK/ITK --use-compress-program unzstd
+m (1)	Cache restored successfully
+m (1)	Cache restored from key: itkmorph-1
+m (1)	##[group]Run sudo apt-get install -y -q ninja-build >/dev/null
+m (1)	shell: /usr/bin/bash -e {0}
+m (1)	##[endgroup]
+m (1)	
+m (1)	Running kernel seems to be up-to-date.
+m (1)	
+m (1)	No services need to be restarted.
+m (1)	
+m (1)	No containers need to be restarted.
+m (1)	
+m (1)	No user sessions are running outdated binaries.
+m (1)	
+m (1)	No VM guests are running outdated hypervisor (qemu) binaries on this host.
+m (1)	CASE ITK a2a9ebae
+m (1)	CASE lines tested 182400
+m (1)	CASE all: lines tested 182400
+m (1)	CASE all exit 0
+m (1)	CASE runs 180 crashes 0 anchor=vhgw 104
+m (1)	Post job cleanup.
+m (1)	Cache hit occurred on the primary key itkmorph-1, not saving cache.
+m (1)	(node:3730) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (1)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (1)	Post job cleanup.
+m (1)	[command]/usr/bin/git version
+m (1)	git version 2.56.1
+m (1)	Temporarily overriding HOME='/home/runner/work/_temp/b57df249-6b5f-47f6-bf77-f794c95a835d' before making global git config changes
+m (1)	Adding repository directory to the temporary git global config as a safe directory
+m (1)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (1)	http.https://github.com/.extraheader
+m (1)	[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+m (1)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (1)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (1)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (1)	Cleaning up orphan processes
+m (1)	##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+m (3)	Current runner version: '2.338.2'
+m (3)	##[group]Runner Image Provisioner
+m (3)	Hosted Compute Agent
+m (3)	Version: 20261111.635
+m (3)	Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+m (3)	Build Date: 2026-11-11T01:49:01Z
+m (3)	Worker ID: {7c08e2a6-cedb-407a-b892-4facde5b3772}
+m (3)	Region: westcentralus
+m (3)	Cloud: Azure
+m (3)	##[endgroup]
+m (3)	##[group]Operating System
+m (3)	Ubuntu
+m (3)	24.04.5
+m (3)	LTS
+m (3)	##[endgroup]
+m (3)	##[group]Runner Image
+m (3)	Image: ubuntu-24.04
+m (3)	Version: 20261129.29.1
+m (3)	Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+m (3)	Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+m (3)	##[endgroup]
+m (3)	##[group]GITHUB_TOKEN Permissions
+m (3)	Contents: read
+m (3)	Metadata: read
+m (3)	##[endgroup]
+m (3)	Secret source: Actions
+m (3)	Cache mode: write
+m (3)	Prepare workflow directory
+m (3)	Prepare all required actions
+m (3)	Getting action download info
+m (3)	Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+m (3)	Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+m (3)	Complete job name: m (3)
+m (3)	##[group]Run actions/checkout@v4
+m (3)	with:
+m (3)	  repository: Kareemhousami/ITK
+m (3)	  token: ***
+m (3)	  ssh-strict: true
+m (3)	  ssh-user: git
+m (3)	  persist-credentials: true
+m (3)	  clean: true
+m (3)	  sparse-checkout-cone-mode: true
+m (3)	  fetch-depth: 1
+m (3)	  fetch-tags: false
+m (3)	  show-progress: true
+m (3)	  lfs: false
+m (3)	  submodules: false
+m (3)	  set-safe-directory: true
+m (3)	  allow-unsafe-pr-checkout: false
+m (3)	##[endgroup]
+m (3)	Syncing repository: Kareemhousami/ITK
+m (3)	##[group]Getting Git version info
+m (3)	Working directory is '/home/runner/work/ITK/ITK'
+m (3)	[command]/usr/bin/git version
+m (3)	git version 2.56.1
+m (3)	##[endgroup]
+m (3)	Temporarily overriding HOME='/home/runner/work/_temp/c9116985-85cb-4f16-b458-71345f8a6d49' before making global git config changes
+m (3)	Adding repository directory to the temporary git global config as a safe directory
+m (3)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (3)	Deleting the contents of '/home/runner/work/ITK/ITK'
+m (3)	##[group]Initializing the repository
+m (3)	[command]/usr/bin/git init /home/runner/work/ITK/ITK
+m (3)	hint: Using 'master' as the name for the initial branch. This default branch name
+m (3)	hint: will change to "main" in Git 3.0. To configure the initial branch name
+m (3)	hint: to use in all of your new repositories, which will suppress this warning,
+m (3)	hint: call:
+m (3)	hint:
+m (3)	hint: 
+m (3)	hint:
+m (3)	hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+m (3)	hint: 'development'. The just-created branch can be renamed via this command:
+m (3)	hint:
+m (3)	hint: 
+m (3)	hint:
+m (3)	hint: Disable this message with "git config set advice.defaultBranchName false"
+m (3)	Initialized empty Git repository in /home/runner/work/ITK/ITK/.git/
+m (3)	[command]/usr/bin/git remote add origin https://github.com/Kareemhousami/ITK
+m (3)	##[endgroup]
+m (3)	##[group]Disabling automatic garbage collection
+m (3)	[command]/usr/bin/git config --local gc.auto 0
+m (3)	##[endgroup]
+m (3)	##[group]Setting up auth
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (3)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (3)	[command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+m (3)	##[endgroup]
+m (3)	##[group]Fetching the repository
+m (3)	[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571:refs/remotes/origin/ci/morph
+m (3)	From https://github.com/Kareemhousami/ITK
+m (3)	 * [new ref]         0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571 -> origin/ci/morph
+m (3)	##[endgroup]
+m (3)	##[group]Determining the checkout info
+m (3)	##[endgroup]
+m (3)	[command]/usr/bin/git sparse-checkout disable
+m (3)	[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+m (3)	##[group]Checking out the ref
+m (3)	[command]/usr/bin/git checkout --progress --force -B ci/morph refs/remotes/origin/ci/morph
+m (3)	Switched to a new branch 'ci/morph'
+m (3)	branch 'ci/morph' set up to track 'origin/ci/morph'.
+m (3)	##[endgroup]
+m (3)	[command]/usr/bin/git log -1 --format=%H
+m (3)	0cfbcfb87f01eb50f4a9ffc737ee9f98c7410571
+m (3)	##[group]Run actions/cache@v4
+m (3)	with:
+m (3)	  path: I
+m (3)	B
+m (3)	  key: itkmorph-1
+m (3)	  enableCrossOsArchive: false
+m (3)	  fail-on-cache-miss: false
+m (3)	  lookup-only: false
+m (3)	  save-always: false
+m (3)	##[endgroup]
+m (3)	(node:2154) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (3)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (3)	Cache hit for: itkmorph-1
+m (3)	(node:2154) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+m (3)	Received 80758875 of 84953179 (95.1%), 77.0 MBs/sec
+m (3)	Received 84953179 of 84953179 (100.0%), 78.9 MBs/sec
+m (3)	Cache Size: ~81 MB (84953179 B)
+m (3)	[command]/usr/bin/tar -xf /home/runner/work/_temp/1e874a37-8ee8-40bb-9f28-1936b0b9627a/cache.tzst -P -C /home/runner/work/ITK/ITK --use-compress-program unzstd
+m (3)	Cache restored successfully
+m (3)	Cache restored from key: itkmorph-1
+m (3)	##[group]Run sudo apt-get install -y -q ninja-build >/dev/null
+m (3)	shell: /usr/bin/bash -e {0}
+m (3)	##[endgroup]
+m (3)	
+m (3)	Running kernel seems to be up-to-date.
+m (3)	
+m (3)	No services need to be restarted.
+m (3)	
+m (3)	No containers need to be restarted.
+m (3)	
+m (3)	No user sessions are running outdated binaries.
+m (3)	
+m (3)	No VM guests are running outdated hypervisor (qemu) binaries on this host.
+m (3)	CASE ITK a2a9ebae
+m (3)	CASE lines tested 182400
+m (3)	CASE all: lines tested 182400
+m (3)	CASE all exit 0
+m (3)	CASE runs 180 crashes 0 anchor=vhgw 104
+m (3)	Post job cleanup.
+m (3)	Cache hit occurred on the primary key itkmorph-1, not saving cache.
+m (3)	(node:3823) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+m (3)	(Use `node --trace-deprecation ...` to show where the warning was created)
+m (3)	Post job cleanup.
+m (3)	[command]/usr/bin/git version
+m (3)	git version 2.56.1
+m (3)	Temporarily overriding HOME='/home/runner/work/_temp/1c58e1ea-54a0-45e4-8382-fca06afe8bbc' before making global git config changes
+m (3)	Adding repository directory to the temporary git global config as a safe directory
+m (3)	[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ITK/ITK
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+m (3)	http.https://github.com/.extraheader
+m (3)	[command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+m (3)	[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+m (3)	[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+m (3)	[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+m (3)	Cleaning up orphan processes
+m (3)	##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
