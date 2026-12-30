@@ -7,4 +7,4 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v4
-    - run: pip install -q --break-system-packages QuantLib; for f in *.py; do timeout 1200 python3 $f || echo "CASE exit $?"; done
+    - run: pip install -q --break-system-packages QuantLib numpy scipy; for f in g m p; do (timeout 1500 python3 $f.py > $f.txt 2>&1; echo "CASE exit $f $?" >> $f.txt; [ $f = x ] || tail -3 $f.txt | grep -i error | sed "s/^/CASE /" >> $f.txt) & done; wait; cat g.txt m.txt p.txt

@@ -1,7 +1,9 @@
 # every greek an engine reports, compared with the change of the price of the same engine
 import QuantLib as q,random,collections,math,traceback
 D0=q.Date(15,6,2026); q.Settings.instance().evaluationDate=D0; dc=q.Actual365Fixed(); print('CASE QuantLib',q.__version__)
-C,P=q.Option.Call,q.Option.Put; E=lambda n:D0+n
+C,P=q.Option.Call,q.Option.Put; OFF=[0]
+E=lambda n:D0+n+OFF[0]
+print('INFO',[x for x in dir(q) if x.endswith('Engine')])
 class M:
     def __init__(s,S,r,d,v,**k):
         s.S,s.r,s.d,s.v=S,r,d,v; s.qs,s.qr,s.qd,s.qv=[q.SimpleQuote(x) for x in (S,r,d,v)]
@@ -28,7 +30,7 @@ for bt in ('DownIn','UpIn','DownOut','UpOut'):
     lv=0.85 if 'Down' in bt else 1.2
     b=lambda m,t,K,n,bt=bt,lv=lv:q.BarrierOption(getattr(q.Barrier,bt),100*lv,3.0,van(t,K),q.EuropeanExercise(E(n)))
     add('AnalyticBarrier '+bt,lambda m,t,K,n,b=b:V(b(m,t,K,n),q.AnalyticBarrierEngine(m.p))); add('FD barrier '+bt,lambda m,t,K,n,b=b:V(b(m,t,K,n),q.FdBlackScholesBarrierEngine(m.p,200,400)),tol=2e-2)
-    add('BinomialBarrier '+bt,lambda m,t,K,n,b=b:V(b(m,t,K,n),q.BinomialBarrierCRREngine(m.p,400)),tol=8e-2)
+    add('BinomialBarrier '+bt,lambda m,t,K,n,b=b:V(b(m,t,K,n),q.BinomialBarrierEngine(m.p,'crr',400)),tol=8e-2)
     add('AnalyticBinaryBarrier '+bt,lambda m,t,K,n,bt=bt,lv=lv:V(q.BarrierOption(getattr(q.Barrier,bt),100*lv,0.,q.CashOrNothingPayoff(t,K,10.),q.AmericanExercise(D0,E(n),True)),q.AnalyticBinaryBarrierEngine(m.p)))
 for bt in ('KnockIn','KnockOut'):
     add('AnalyticDoubleBarrier '+bt,lambda m,t,K,n,bt=bt:V(q.DoubleBarrierOption(getattr(q.DoubleBarrier,bt),75,130,0.,van(t,K),q.EuropeanExercise(E(n))),q.AnalyticDoubleBarrierEngine(m.p,8)))
@@ -62,7 +64,7 @@ add('FD Heston eu',lambda m,t,K,n:V(eu(m,t,K,n),q.FdHestonVanillaEngine(hp(m),10
 add('FD CEV',lambda m,t,K,n:V(eu(m,t,K,n),q.FdCEVVanillaEngine(m.S,m.v,1.,m.R)),tol=2e-2)
 G=['delta','gamma','vega','rho','dividendRho','theta','thetaPerDay','strikeSensitivity','elasticity','deltaForward','itmCashProbability','qvega','qrho','qlambda']
 random.seed(4)
-par=[(100.,.05,.02,.25,C,100.,365),(100.,.05,.02,.25,P,100.,365),(100.,.02,.06,.4,C,95.,500),(100.,.03,.0,.15,P,108.,450),(100.,-.01,.01,.2,C,103.,730),(100.,.04,.04,.3,P,97.,600),(107.,.05,.03,.2,C,110.,900),(93.,.01,.03,.35,P,90.,430)]
+par=[(100.,.05,.02,.25,C,101.,365),(100.,.05,.02,.25,P,99.,365),(100.,.02,.06,.4,C,95.,500),(100.,.03,.0,.15,P,108.,450),(100.,-.01,.01,.2,C,103.,730),(100.,.04,.04,.3,P,97.,600),(107.,.05,.03,.2,C,110.,900),(93.,.01,.03,.35,P,90.,430)]
 R=collections.OrderedDict(); 
 for name,(f,k) in F.items():
     tol=k.get('tol',2e-4)
@@ -78,7 +80,8 @@ for name,(f,k) in F.items():
             if gk=='rho': return (pr(r=r+hr)-pr(r=r-hr))/2/hr
             if gk=='dividendRho': return (pr(d=d+hr)-pr(d=d-hr))/2/hr
             if gk=='strikeSensitivity': return (pr(K=K+.05)-pr(K=K-.05))/.1
-            if gk in('theta','thetaPerDay'): return -(pr(n=n+1)-pr(n=n-1))/2*(365 if gk=='theta' else 1)
+            if gk in('theta','thetaPerDay'):
+                OFF[0]=1; u=pr(); OFF[0]=-1; w=pr(); OFF[0]=0; return -(u-w)/2*(365 if gk=='theta' else 1)
             if gk=='elasticity': return (pr(S=S+hs)-pr(S=S-hs))/2/hs*S/p0
         sc={'delta':1,'gamma':.02,'vega':40,'rho':60,'dividendRho':60,'theta':5,'thetaPerDay':5/365,'strikeSensitivity':1,'elasticity':5}
         for gk in G[:9]:
