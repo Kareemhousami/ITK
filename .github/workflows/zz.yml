@@ -1,0 +1,25 @@
+name: zz
+on: push
+permissions: {contents: read}
+jobs:
+  m:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {v: ['old','1','3']}}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/cache@v4
+      id: c
+      with: {path: "I\nB", key: itkmorph-1}
+    - run: |
+        sudo apt-get install -y -q ninja-build >/dev/null
+        if [ ! -d B ]; then git clone -q --depth 1 https://github.com/InsightSoftwareConsortium/ITK.git I; cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKMathematicalMorphology=ON -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF > c.txt 2>&1 || tail -20 c.txt; cmake --build B > m.txt 2>&1 || tail -20 m.txt; fi
+        git -C I log -1 --format='CASE ITK %h'
+        [ ${{ matrix.v }} = old ] || python3 fix.py ${{ matrix.v }}
+        mkdir p; cp *.cxx p/; printf 'cmake_minimum_required(VERSION 3.22)\nproject(p CXX)\nfind_package(ITK COMPONENTS ITKMathematicalMorphology REQUIRED)\ninclude(${ITK_USE_FILE} OPTIONAL)\nforeach(t line img)\nadd_executable(${t} ${t}.cxx)\ntarget_link_libraries(${t} ${ITK_LIBRARIES})\nendforeach()\nadd_executable(lineasan line.cxx)\ntarget_compile_options(lineasan PRIVATE -D_GLIBCXX_ASSERTIONS)\ntarget_link_libraries(lineasan ${ITK_LIBRARIES})\n' > p/CMakeLists.txt
+        cmake -S p -B PB -G Ninja -DITK_DIR=$PWD/B -DCMAKE_BUILD_TYPE=Release > c2.txt 2>&1 || tail -20 c2.txt; cmake --build PB 2>&1 | grep -E 'error|warning' | head -20
+        PB/line; ALL=1 PB/lineasan 2>&1 | tail -6 | sed 's/^CASE/CASE all:/'; echo "CASE all exit ${PIPESTATUS[0]}"
+        for d in 2 3; do for l in 0 2 3 4 5 6 7 8 9 10 16; do for r in 1 2 3 5 8 12; do for n in 9 24; do
+          [ $d = 3 ] && case $l in 0|6|7|10|16) ;; *) continue;; esac; [ $d = 2 ] && [ $l = 16 ] && continue
+          o=$(PB/img $d $r $l $n 2>&1 | tail -1 | cut -c1-120); [ ${PIPESTATUS[0]} = 0 ] || true; [ -n "$o" ] || o=CRASH; echo "$d r$r lines$l n$n $o"; done; done; done; done > r.txt
+        echo "CASE runs $(wc -l < r.txt) crashes $(grep -c CRASH r.txt) anchor=vhgw $(grep -c 'open 0 close 0 dilate 0 erode 0' r.txt)"; grep -v 'open 0 close 0 dilate 0 erode 0' r.txt | head -60 | sed 's/^/CASE /'
