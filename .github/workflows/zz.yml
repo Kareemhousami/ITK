@@ -8,7 +8,7 @@ jobs:
     strategy: {fail-fast: false, matrix: {v: [plain, asan]}}
     steps:
     - run: |
-        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 6 -b nifti-vector-region-read https://github.com/Kareemhousami/ITK.git I
+        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 6 -b nifti-vector-region-read-5.4 https://github.com/Kareemhousami/ITK.git I
         X=""; [ ${{ matrix.v }} = asan ] && X="-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -DCMAKE_C_FLAGS=-fsanitize=address"
         L="-DModule_ITKIONIFTI=ON"; [ ${{ matrix.v }} = plain ] && L="$L -DModule_ITKIOImageBase=ON"
         cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF $L "${X%% -DCMAKE_C*}" $( [ ${{ matrix.v }} = asan ] && echo -DCMAKE_C_FLAGS=-fsanitize=address ) > c.txt 2>&1 || tail -20 c.txt
