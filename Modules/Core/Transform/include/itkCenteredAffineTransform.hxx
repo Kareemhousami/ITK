@@ -125,18 +125,20 @@ CenteredAffineTransform<TParametersValueType, VDimension>::ComputeJacobianWithRe
 {
   // The Jacobian of the affine transform is composed of
   // subblocks of diagonal matrices, each one of them having
-  // a constant value in the diagonal.
+  // a constant value in the diagonal: the point relative to the center.
   // The block corresponding to the center parameters is
   // composed by ( Identity matrix - Rotation Matrix).
   jacobian.SetSize(VDimension, this->GetNumberOfLocalParameters());
   jacobian.Fill(0.0);
+
+  const InputVectorType v = p - this->GetCenter();
 
   unsigned int blockOffset = 0;
   for (unsigned int block = 0; block < SpaceDimension; ++block)
   {
     for (unsigned int dim = 0; dim < SpaceDimension; ++dim)
     {
-      jacobian(block, blockOffset + dim) = p[dim];
+      jacobian(block, blockOffset + dim) = v[dim];
     }
     blockOffset += SpaceDimension;
   }

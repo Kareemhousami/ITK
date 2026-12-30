@@ -524,6 +524,7 @@ set(
   itkMatrixOffsetTransformBaseGTest.cxx
   itkSimilarityTransformGTest.cxx
   itkTransformGTest.cxx
+  itkTransformParameterJacobianGTest.cxx
   itkTranslationTransformGTest.cxx
 )
 creategoogletestdriver(ITKTransform "${ITKTransform-Test_LIBRARIES}" "${ITKTransformGTests}")
