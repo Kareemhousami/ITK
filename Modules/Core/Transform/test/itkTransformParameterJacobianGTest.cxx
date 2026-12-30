@@ -17,6 +17,7 @@
  *=========================================================================*/
 
 #include "itkCenteredAffineTransform.h"
+#include "itkCenteredEuler3DTransform.h"
 #include "itkComposeScaleSkewVersor3DTransform.h"
 #include "itkGTest.h"
 
@@ -76,4 +77,10 @@ TEST(TransformParameterJacobian, ComposeScaleSkewVersor3DTransform)
 {
   ExpectParameterJacobianMatchesFiniteDifferences<itk::ComposeScaleSkewVersor3DTransform<double>>(
     { 0.3, -0.2, 0.4, 3.0, 4.0, -2.0, 1.1, 0.9, 1.2, 0.1, -0.2, 0.3 });
+}
+
+TEST(TransformParameterJacobian, CenteredEuler3DTransform)
+{
+  ExpectParameterJacobianMatchesFiniteDifferences<itk::CenteredEuler3DTransform<double>>(
+    { 0.3, -0.2, 0.4, 12.0, -7.0, 5.0, 3.0, 4.0, -2.0 });
 }

@@ -167,11 +167,15 @@ CenteredEuler3DTransform<TParametersValueType>::ComputeJacobianWithRespectToPara
     jacobian[2][2] = 0;
   }
 
-  // compute derivatives for the center of rotation part
-  unsigned int blockOffset = 3;
-  for (unsigned int dim = 0; dim < SpaceDimension; ++dim)
+  // compute derivatives for the center of rotation part: the identity minus the rotation matrix
+  unsigned int       blockOffset = 3;
+  const MatrixType & matrix = this->GetMatrix();
+  for (unsigned int row = 0; row < SpaceDimension; ++row)
   {
-    jacobian[dim][blockOffset + dim] = 1.0;
+    for (unsigned int col = 0; col < SpaceDimension; ++col)
+    {
+      jacobian[row][blockOffset + col] = (row == col ? 1.0 : 0.0) - matrix[row][col];
+    }
   }
   blockOffset += SpaceDimension;
   // compute derivatives for the translation part

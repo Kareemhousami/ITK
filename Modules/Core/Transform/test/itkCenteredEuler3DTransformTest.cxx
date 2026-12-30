@@ -191,11 +191,11 @@ itkCenteredEuler3DTransformTest(int, char *[])
   EulerTransformType::JacobianType jacobian;
   eulerTransform->ComputeJacobianWithRespectToParameters(pInit, jacobian);
 
-  if (jacobian[0][0] != 0.0 || jacobian[0][1] != 0.0 || jacobian[0][2] != 0.0 || jacobian[0][3] != 1.0 ||
-      jacobian[0][4] != 0.0 || jacobian[0][5] != 0.0 || jacobian[1][0] != 0.0 || jacobian[1][1] != 0.0 ||
-      jacobian[1][2] != 0.0 || jacobian[1][3] != 0.0 || jacobian[1][4] != 1.0 || jacobian[1][5] != 0.0 ||
-      jacobian[2][0] != 0.0 || jacobian[2][1] != 0.0 || jacobian[2][2] != 0.0 || jacobian[2][3] != 0.0 ||
-      jacobian[2][4] != 0.0 || jacobian[2][5] != 1.0)
+  if (jacobian[0][0] != 0.0 || jacobian[0][1] != 0.0 || jacobian[0][2] != 0.0 || jacobian[0][6] != 1.0 ||
+      jacobian[0][7] != 0.0 || jacobian[0][8] != 0.0 || jacobian[1][0] != 0.0 || jacobian[1][1] != 0.0 ||
+      jacobian[1][2] != 0.0 || jacobian[1][6] != 0.0 || jacobian[1][7] != 1.0 || jacobian[1][8] != 0.0 ||
+      jacobian[2][0] != 0.0 || jacobian[2][1] != 0.0 || jacobian[2][2] != 0.0 || jacobian[2][6] != 0.0 ||
+      jacobian[2][7] != 0.0 || jacobian[2][8] != 1.0)
   {
     std::cout << " [ FAILED ] " << std::endl;
     return EXIT_FAILURE;
@@ -264,21 +264,18 @@ itkCenteredEuler3DTransformTest(int, char *[])
       eulerTransform->SetParameters(minusParameters);
       minusPoint = eulerTransform->TransformPoint(pInit);
 
-      if (k < 3 || k > 5) // Jacobian is approx as identity for center of rotation
+      for (unsigned int j = 0; j < 3; ++j)
       {
-        for (unsigned int j = 0; j < 3; ++j)
+        const double approxDerivative = (plusPoint[j] - minusPoint[j]) / (2.0 * delta);
+        const double computedDerivative = jacobian[j][k];
+        approxJacobian[j][k] = approxDerivative;
+        if (itk::Math::Absolute(approxDerivative - computedDerivative) > 1e-5)
         {
-          const double approxDerivative = (plusPoint[j] - minusPoint[j]) / (2.0 * delta);
-          const double computedDerivative = jacobian[j][k];
-          approxJacobian[j][k] = approxDerivative;
-          if (itk::Math::Absolute(approxDerivative - computedDerivative) > 1e-5)
-          {
-            std::cerr << "Error computing Jacobian [" << j << "][" << k << ']' << std::endl;
-            std::cerr << "Result should be: " << approxDerivative << std::endl;
-            std::cerr << "Reported result is: " << computedDerivative << std::endl;
-            std::cerr << " [ FAILED ] " << std::endl;
-            return EXIT_FAILURE;
-          }
+          std::cerr << "Error computing Jacobian [" << j << "][" << k << ']' << std::endl;
+          std::cerr << "Result should be: " << approxDerivative << std::endl;
+          std::cerr << "Reported result is: " << computedDerivative << std::endl;
+          std::cerr << " [ FAILED ] " << std::endl;
+          return EXIT_FAILURE;
         }
       }
     }
