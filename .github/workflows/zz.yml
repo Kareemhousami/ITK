@@ -12,13 +12,4 @@ jobs:
     - run: |
         pip install -q --pre itk numpy
         python -X faulthandler tr.py 1 || true
-  filters:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v5
-      with: {python-version: '3.12'}
-    - run: |
-        pip install -q SimpleITK==2.6.0 numpy scipy
-        printf '%s\n' files bspline arith grow otsu gauss fft ncc fields labels march | xargs -P 5 -I{} sh -c 'python -X faulthandler s2.py 5 25 {} 2> e_{}.txt || { echo CRASH {}; tail -5 e_{}.txt; }'
+        python ni.py
