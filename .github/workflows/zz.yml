@@ -1,0 +1,13 @@
+name: zz
+on: push
+permissions: {contents: read}
+jobs:
+  j:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - run: |
+        pip install -q --pre itk numpy; python jac.py
