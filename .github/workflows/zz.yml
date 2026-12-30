@@ -1,0 +1,29 @@
+name: zz
+on: push
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy: {fail-fast: false, matrix: {s: [1,2,3]}}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - run: |
+        pip install -q SimpleITK==2.6.0 numpy scipy
+        python -c "import SimpleITK as s; print(s.Version())"
+        for i in 0 1 2 3; do SITK_SHOW_COMMAND= ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=2 python fz.py $((${{ matrix.s }}*10+i)) 100 > o_$i.json 2> e_$i.txt & done; wait
+        python - <<'P'
+        import json,collections
+        n=collections.Counter(); b={}
+        for i in range(4):
+            try: d=json.loads(open(f'o_{i}.json').read().splitlines()[-1])
+            except Exception as e: print('CRASH',i,repr(e),open(f'e_{i}.txt').read()[-1500:]); continue
+            n.update(d['n'])
+            for k,v in d['bad'].items():
+                x=b.setdefault(k,[0,'',10**9]); x[0]+=v[0]
+                if v[2]<x[2]: x[1],x[2]=v[1],v[2]
+        print('RUNS',dict(n))
+        for k,v in sorted(b.items(),key=lambda t:-t[1][0]): print('BAD',v[0],k,'::',v[1][:700])
+        P
