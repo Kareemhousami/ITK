@@ -2,15 +2,32 @@ name: zz
 on: push
 permissions: {contents: read}
 jobs:
-  w:
+  san:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy: {fail-fast: false, matrix: {v: [new, nofix]}}
+    steps:
+    - run: |
+        set +e; sudo apt-get install -y -q ninja-build >/dev/null; git clone -q --depth 6 -b tmp/nrrd-review https://github.com/Kareemhousami/ITK.git I
+        [ ${{ matrix.v }} = nofix ] && (cd I; git checkout -q HEAD~2 -- Modules/IO/ImageBase/src/itkStreamingImageIOBase.cxx; git status --short | sed 's/^/CASE reverted /')
+        export ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1
+        cmake -S I -B B -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS" "-DCMAKE_C_FLAGS=-fsanitize=address -fno-omit-frame-pointer" -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKIONRRD=ON -DModule_ITKIOVTK=ON -DModule_ITKIOMRC=ON -DModule_ITKIOImageBase=ON > c.txt 2>&1 || tail -20 c.txt
+        if [ ${{ matrix.v }} = new ]; then
+          cmake --build B > m.txt 2>&1; echo "CASE build $?"; grep -E -A6 'error:|warning: ' m.txt | grep -v 'Building C' | head -40 | cut -c1-240 | sed 's/^/CASE /'
+          (cd B; ctest -j4 --output-on-failure > ../t.txt 2>&1; echo "CASE ctest $?"; tail -40 ../t.txt | cut -c1-200 | sed 's/^/CASE /'; grep -E '\*\*\*|Failed|ERROR: AddressSanitizer|runtime error' ../t.txt | head -40 | cut -c1-220 | sed 's/^/CASE /')
+        else
+          cmake --build B --target ITKIONRRDGTestDriver ITKIOVTKGTestDriver > m.txt 2>&1; echo "CASE build $?"; grep -E -A6 'error:' m.txt | head -30 | cut -c1-240 | sed 's/^/CASE /'
+        fi
+        for d in ITKIONRRDGTestDriver ITKIOVTKGTestDriver; do B/bin/$d --gtest_filter='*2DFileAs3DImage*' > g.txt 2>&1; echo "CASE $d rc=$?"; grep -E 'RUN|OK|FAILED|PASSED|ERROR|assert|Assert|SUMMARY|#[0-6] ' g.txt | head -24 | cut -c1-230 | sed 's/^/CASE /'; done; true
+  win:
     runs-on: windows-2022
-    timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {v: [new, old]}}
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {v: [new, nofix]}}
     steps:
     - shell: bash
       run: |
-        set +e; git clone -q --depth 6 -b nrrd-region-read https://github.com/Kareemhousami/ITK.git /d/I; cd /d
-        [ ${{ matrix.v }} = old ] && (cd I; git checkout -q HEAD~1)
-        cmake -S I -B B -A x64 -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKIONRRD=ON > c.txt 2>&1 || tail -20 c.txt
-        cmake --build B --config Release  -- -m -v:m > m.txt 2>&1; echo "CASE build $?"; grep -m12 'error' m.txt | sed 's/^/CASE build: /'
-        cd B; ctest -C Release -j4 -R "[Nn]rrd" --output-on-failure > ../t.txt 2>&1; echo "CASE == ${{ matrix.v }}"; grep -E 'Passed|Failed' ../t.txt | sed 's/^/CASE /'; for n in 1 2; do F=$(find . -name itkNrrdImageIOTest$n.txt | head -1); echo "CASE file $F"; grep -i -n -E -A8 'exception|error|should be|Missing|Wrong|FAILED|expected|does not match' $F | head -40 | cut -c1-230 | sed 's/^/CASE /'; tail -5 $F | cut -c1-200 | sed 's/^/CASE /'; done; true
+        set +e; git clone -q --depth 6 -b tmp/nrrd-review https://github.com/Kareemhousami/ITK.git /d/I; cd /d
+        [ ${{ matrix.v }} = nofix ] && (cd I; git checkout -q HEAD~2 -- Modules/IO/ImageBase/src/itkStreamingImageIOBase.cxx; git status --short | sed 's/^/CASE reverted /')
+        cmake -S I -B B -A x64 -DBUILD_TESTING=ON -DBUILD_EXAMPLES=OFF -DITK_BUILD_DEFAULT_MODULES=OFF -DModule_ITKIONRRD=ON -DModule_ITKIOVTK=ON > c.txt 2>&1 || tail -20 c.txt
+        cmake --build B --config Debug --target ITKIONRRDGTestDriver ITKIOVTKGTestDriver -- -m -v:m > m.txt 2>&1; echo "CASE build $?"; grep -m12 -E 'error|warning C' m.txt | cut -c1-240 | sed 's/^/CASE build: /'
+        for d in ITKIONRRDGTestDriver ITKIOVTKGTestDriver; do F=$(find B -name $d.exe | head -1); "$F" --gtest_filter='*2DFileAs3DImage*' > g.txt 2>&1; echo "CASE $d filtered rc=$?"; grep -E 'RUN|OK|FAILED|PASSED|subscript|Assert|abort' g.txt | head -16 | cut -c1-230 | sed 's/^/CASE /'; "$F" > a.txt 2>&1; echo "CASE $d all rc=$?"; tail -6 a.txt | cut -c1-200 | sed 's/^/CASE /'; done; true
